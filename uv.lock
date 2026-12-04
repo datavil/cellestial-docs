@@ -374,7 +374,7 @@ wheels = [
 
 [[package]]
 name = "cellestial"
-version = "1.0.1"
+version = "1.0.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anndata" },
@@ -385,9 +385,9 @@ dependencies = [
     { name = "polars", extra = ["pyarrow"] },
     { name = "scipy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/10/38/1d306d771a959c62dd1e6fbe637caceb7f98c14ea3926ccbaec4028acee1/cellestial-1.0.1.tar.gz", hash = "sha256:8a1ffba694d00bafeaf9e073676963b339768d4875203f335e99d5e3cc608e54", size = 157738, upload-time = "2026-11-29T00:55:12.837Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6f/66/f29239c27e7b6bcbca9fbc4808b32c674756bf1a72087828b8c3d657267c/cellestial-1.0.2.tar.gz", hash = "sha256:bed186825afcd85b389206dc79f929f4b821ac124b55424d224313855d135b0f", size = 157942, upload-time = "2026-12-04T05:53:36.548Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/28/02/b54b3181fc6ec837867c8280d511eb97222cc910ac9532cb363daad8d547/cellestial-1.0.1-py3-none-any.whl", hash = "sha256:41bab7947d92e9f3030367a0f3d34099770f6a16c0b4cd3f3fb57c62c62f776c", size = 218241, upload-time = "2026-11-29T00:55:11.56Z" },
+    { url = "https://files.pythonhosted.org/packages/22/43/d315616e2a696ac584a9791959ea94e93fe58a372eceb50cc138ff261a25/cellestial-1.0.2-py3-none-any.whl", hash = "sha256:3ce5f7646676d1a7f4b81d81893c7f78a09357b2fdc971224fea4e69133e1b7f", size = 218442, upload-time = "2026-12-04T05:53:35.067Z" },
 ]
 
 [[package]]
@@ -445,7 +445,7 @@ docs = [
 [package.metadata]
 requires-dist = [
     { name = "anndata", specifier = ">=0.10.8,<1.0" },
-    { name = "cellestial", specifier = ">=1.0.1" },
+    { name = "cellestial", specifier = ">=1.0.2" },
     { name = "ggrust", specifier = ">=1.0.0,<2.0" },
     { name = "matplotlib", marker = "extra == 'extras'", specifier = ">=3.9,<4.0" },
     { name = "polars", extras = ["pyarrow"], specifier = ">=1.30.0,<2.0.0" },

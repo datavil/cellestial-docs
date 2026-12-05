@@ -413,6 +413,28 @@ details.sd-dropdown summary.sd-summary-title .sd-summary-state-marker {
     order: -1;
 }
 
+/* "Copy code" sits beside "Show code" */
+details.sd-dropdown summary.sd-summary-title .sd-summary-text {
+    flex-grow: 0;
+}
+
+details.sd-dropdown summary.sd-summary-title .cl-copy-code {
+    margin-left: 0.9em;
+    padding: 0 0 0 0.9em;
+    border: none;
+    border-left: 1px solid var(--cl-rule);
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--cl-ink-soft);
+    cursor: pointer;
+}
+
+details.sd-dropdown summary.sd-summary-title .cl-copy-code:hover {
+    color: var(--cl-accent);
+}
+
 details.sd-dropdown summary.sd-summary-title .sd-summary-state-marker svg {
     width: 0.65em;
     height: 0.65em;

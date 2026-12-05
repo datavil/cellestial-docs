@@ -141,6 +141,28 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    // "Copy code" next to each "Show code" toggle, so the code can be copied without opening it.
+    document.querySelectorAll("details.sd-dropdown").forEach(dropdown => {
+        const summary = dropdown.querySelector("summary.sd-summary-title");
+        const code = dropdown.querySelector(".sd-summary-content pre");
+        if (!summary || !code) {
+            return;
+        }
+
+        const copyButton = document.createElement("button");
+        copyButton.type = "button";
+        copyButton.className = "cl-copy-code";
+        copyButton.textContent = "Copy code";
+        copyButton.addEventListener("click", event => {
+            event.preventDefault(); // keep the dropdown as it is
+            navigator.clipboard.writeText(code.textContent.replace(/\n$/, "")).then(() => {
+                copyButton.textContent = "Copied";
+                window.setTimeout(() => { copyButton.textContent = "Copy code"; }, 1500);
+            });
+        });
+        summary.appendChild(copyButton);
+    });
+
     const apiLinks = document.querySelectorAll("table.autosummary a.reference.internal");
     if (!apiLinks.length || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
         return;

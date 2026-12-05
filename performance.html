@@ -1,0 +1,818 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Performance &amp; Scalability</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=65921950" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=1ed6394b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/thebelab-helper.js"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'performance';</script>
+    <script src="_static/custom.js?v=7742f107"></script>
+    <link rel="icon" href="_static/cellestial-favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Design Philosophy" href="philosophy.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.2" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search"
+         aria-label="Search"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/cellestial-mark-light.svg" class="logo__image only-light" alt=""/>
+    <img src="_static/cellestial-mark-dark.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">Cellestial</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="API.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="features.html">
+    Features
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="migrating_from_scanpy.html">
+    Migrating from Scanpy
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="migrating_to_v1.html">
+    Migrating to the v1 API
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="philosophy.html">
+    Design Philosophy
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#">
+    Performance & Scalability
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/datavil/cellestial" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cellestial" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="API.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="features.html">
+    Features
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="migrating_from_scanpy.html">
+    Migrating from Scanpy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="migrating_to_v1.html">
+    Migrating to the v1 API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="philosophy.html">
+    Design Philosophy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Performance & Scalability
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/datavil/cellestial" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cellestial" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="_static/pypi.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Performance &amp; Scalability</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="performance-scalability">
+<h1>Performance &amp; Scalability<a class="headerlink" href="#performance-scalability" title="Link to this heading">#</a></h1>
+<p><strong>Cellestial</strong> builds a <cite>polars.DataFrame</cite> from the single-cell data type (e.g. <cite>AnnData</cite>) to be passed into <cite>ggplot()</cite>, either directly or after necessary processing.
+The process of building the DataFrame mostly avoids using unnecessary columns allowing minimal memory usage and scalability.
+Leveraging the <em>blazing fast</em> nature of <a class="reference external" href="https://pola.rs/">Polars</a>, <strong>Cellestial</strong> ensures performance.</p>
+<p>Plotting, the core step, is handled by <a class="reference external" href="https://ggrust.datavil.org/">ggrust</a>, which renders in Rust and is fast and scalable.</p>
+<svg class="cl-sketch cl-sketch-wide" viewBox="0 0 936 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AnnData to a narrow Polars frame to a ggrust plot">
+<rect x="20" y="20" width="272" height="300" rx="14" class="pr-card"/>
+<text x="44.0" y="56.0" class="pr-num" text-anchor="start">01</text>
+<text x="44.0" y="84.0" class="pr-title" text-anchor="start">AnnData</text>
+<text x="44.0" y="106.0" class="pr-note" text-anchor="start">as loaded</text>
+<line x1="44" y1="272" x2="268" y2="272" class="pr-rule"/>
+<text x="44.0" y="298.0" class="pr-stat" text-anchor="start">17,041 × 23,427 + metadata</text>
+<rect x="44.0" y="132.0" width="4.0" height="112.0" rx="1" class="pr-k"/>
+<rect x="51.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="54.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="58.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="61.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-o"/>
+<rect x="65.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="68.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="72.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="75.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="79.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="82.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="86.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="89.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="93.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="96.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="100.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="103.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="107.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="110.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="114.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="117.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="121.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="124.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="128.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="131.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="135.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="138.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="150" y="132" width="56" height="112" rx="2" class="pr-matrix"/>
+<rect x="214.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="217.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="221.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="224.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="232.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="235.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="239.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="242.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="250.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="253.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="257.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="260.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<text x="51.0" y="262.0" class="pr-label" text-anchor="start">obs</text>
+<text x="178.0" y="262.0" class="pr-label" text-anchor="middle">X</text>
+<text x="214.0" y="262.0" class="pr-label" text-anchor="start">obsm</text>
+<rect x="332" y="20" width="272" height="300" rx="14" class="pr-card"/>
+<text x="356.0" y="56.0" class="pr-num" text-anchor="start">02</text>
+<text x="356.0" y="84.0" class="pr-title" text-anchor="start">Polars frame</text>
+<text x="356.0" y="106.0" class="pr-note" text-anchor="start">only what is plotted</text>
+<line x1="356" y1="272" x2="580" y2="272" class="pr-rule"/>
+<text x="356.0" y="298.0" class="pr-stat" text-anchor="start">17,041 × 8</text>
+<rect x="356.0" y="132.0" width="14.0" height="112.0" rx="1" class="pr-k"/>
+<rect x="376.0" y="132.0" width="14.0" height="112.0" rx="1" class="pr-o"/>
+<rect x="408.0" y="132.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="428.0" y="132.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="452.0" y="132.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="472.0" y="132.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="496.0" y="132.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="516.0" y="132.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<text x="356.0" y="262.0" class="pr-label" text-anchor="start">id</text>
+<text x="376.0" y="262.0" class="pr-label" text-anchor="start">key</text>
+<text x="408.0" y="262.0" class="pr-label" text-anchor="start">2 dims × 3 embeddings</text>
+<rect x="644" y="20" width="272" height="300" rx="14" class="pr-card"/>
+<text x="668.0" y="56.0" class="pr-num" text-anchor="start">03</text>
+<text x="668.0" y="84.0" class="pr-title" text-anchor="start">ggrust</text>
+<text x="668.0" y="106.0" class="pr-note" text-anchor="start">rendered in Rust</text>
+<line x1="668" y1="272" x2="892" y2="272" class="pr-rule"/>
+<text x="668.0" y="298.0" class="pr-stat" text-anchor="start">PlotSpec</text>
+<rect x="714.0" y="124" width="132" height="132" rx="6" class="pr-plot"/>
+<circle cx="739.9" cy="173.9" r="2.77" class="pr-o"/>
+<circle cx="740.5" cy="172.7" r="2.29" class="pr-o"/>
+<circle cx="759.0" cy="181.1" r="2.35" class="pr-o"/>
+<circle cx="754.9" cy="166.0" r="1.88" class="pr-o"/>
+<circle cx="770.8" cy="179.9" r="2.44" class="pr-o"/>
+<circle cx="784.4" cy="177.5" r="2.83" class="pr-o"/>
+<circle cx="744.8" cy="158.9" r="1.67" class="pr-o"/>
+<circle cx="767.3" cy="171.3" r="1.53" class="pr-o"/>
+<circle cx="756.7" cy="177.1" r="1.48" class="pr-o"/>
+<circle cx="741.8" cy="172.6" r="2.65" class="pr-o"/>
+<circle cx="737.7" cy="168.5" r="2.16" class="pr-o"/>
+<circle cx="747.1" cy="160.9" r="1.84" class="pr-o"/>
+<circle cx="790.6" cy="169.7" r="2.65" class="pr-o"/>
+<circle cx="751.0" cy="161.9" r="1.77" class="pr-o"/>
+<circle cx="752.6" cy="173.9" r="2.54" class="pr-o"/>
+<circle cx="736.0" cy="181.4" r="2.00" class="pr-o"/>
+<circle cx="824.8" cy="171.8" r="1.44" class="pr-b"/>
+<circle cx="809.9" cy="197.8" r="2.12" class="pr-b"/>
+<circle cx="815.0" cy="175.6" r="1.55" class="pr-b"/>
+<circle cx="790.4" cy="164.3" r="1.83" class="pr-b"/>
+<circle cx="812.4" cy="181.4" r="2.83" class="pr-b"/>
+<circle cx="804.0" cy="171.8" r="1.79" class="pr-b"/>
+<circle cx="806.9" cy="178.9" r="2.59" class="pr-b"/>
+<circle cx="810.1" cy="188.2" r="2.08" class="pr-b"/>
+<circle cx="810.4" cy="191.8" r="1.63" class="pr-b"/>
+<circle cx="800.3" cy="172.9" r="2.05" class="pr-b"/>
+<circle cx="805.8" cy="184.4" r="2.84" class="pr-b"/>
+<circle cx="806.9" cy="168.8" r="2.71" class="pr-b"/>
+<circle cx="806.5" cy="186.4" r="2.67" class="pr-b"/>
+<circle cx="800.5" cy="173.3" r="2.86" class="pr-b"/>
+<circle cx="805.7" cy="184.2" r="2.55" class="pr-b"/>
+<circle cx="799.3" cy="184.1" r="1.55" class="pr-b"/>
+<circle cx="788.6" cy="226.1" r="1.79" class="pr-k"/>
+<circle cx="767.3" cy="213.4" r="2.09" class="pr-k"/>
+<circle cx="788.5" cy="216.1" r="2.27" class="pr-k"/>
+<circle cx="780.8" cy="214.4" r="1.66" class="pr-k"/>
+<circle cx="793.4" cy="209.1" r="1.80" class="pr-k"/>
+<circle cx="782.8" cy="234.1" r="2.79" class="pr-k"/>
+<circle cx="785.1" cy="241.9" r="2.71" class="pr-k"/>
+<circle cx="766.7" cy="212.8" r="1.59" class="pr-k"/>
+<circle cx="804.0" cy="225.2" r="1.78" class="pr-k"/>
+<circle cx="773.6" cy="211.7" r="2.63" class="pr-k"/>
+<circle cx="768.4" cy="214.3" r="1.69" class="pr-k"/>
+<circle cx="775.3" cy="215.4" r="1.77" class="pr-k"/>
+<circle cx="755.6" cy="212.0" r="2.32" class="pr-k"/>
+<circle cx="771.3" cy="240.7" r="1.73" class="pr-k"/>
+<circle cx="784.9" cy="219.9" r="2.08" class="pr-k"/>
+<circle cx="782.5" cy="221.3" r="1.97" class="pr-k"/>
+<line x1="300" y1="188" x2="324" y2="188" class="pr-arrow"/>
+<path d="M317,184 L324,188 L317,192" class="pr-arrow"/>
+<line x1="612" y1="188" x2="636" y2="188" class="pr-arrow"/>
+<path d="M629,184 L636,188 L629,192" class="pr-arrow"/>
+</svg>
+<svg class="cl-sketch cl-sketch-narrow" viewBox="0 0 312 1020" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AnnData to a narrow Polars frame to a ggrust plot">
+<rect x="20" y="20" width="272" height="300" rx="14" class="pr-card"/>
+<text x="44.0" y="56.0" class="pr-num" text-anchor="start">01</text>
+<text x="44.0" y="84.0" class="pr-title" text-anchor="start">AnnData</text>
+<text x="44.0" y="106.0" class="pr-note" text-anchor="start">as loaded</text>
+<line x1="44" y1="272" x2="268" y2="272" class="pr-rule"/>
+<text x="44.0" y="298.0" class="pr-stat" text-anchor="start">17,041 × 23,427 + metadata</text>
+<rect x="44.0" y="132.0" width="4.0" height="112.0" rx="1" class="pr-k"/>
+<rect x="51.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="54.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="58.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="61.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-o"/>
+<rect x="65.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="68.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="72.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="75.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="79.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="82.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="86.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="89.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="93.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="96.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="100.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="103.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="107.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="110.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="114.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="117.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="121.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="124.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="128.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="131.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="135.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="138.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="150" y="132" width="56" height="112" rx="2" class="pr-matrix"/>
+<rect x="214.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="217.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="221.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="224.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="232.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="235.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="239.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="242.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="250.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="253.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-b"/>
+<rect x="257.0" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<rect x="260.5" y="132.0" width="2.5" height="112.0" rx="1" class="pr-off"/>
+<text x="51.0" y="262.0" class="pr-label" text-anchor="start">obs</text>
+<text x="178.0" y="262.0" class="pr-label" text-anchor="middle">X</text>
+<text x="214.0" y="262.0" class="pr-label" text-anchor="start">obsm</text>
+<rect x="20" y="360" width="272" height="300" rx="14" class="pr-card"/>
+<text x="44.0" y="396.0" class="pr-num" text-anchor="start">02</text>
+<text x="44.0" y="424.0" class="pr-title" text-anchor="start">Polars frame</text>
+<text x="44.0" y="446.0" class="pr-note" text-anchor="start">only what is plotted</text>
+<line x1="44" y1="612" x2="268" y2="612" class="pr-rule"/>
+<text x="44.0" y="638.0" class="pr-stat" text-anchor="start">17,041 × 8</text>
+<rect x="44.0" y="472.0" width="14.0" height="112.0" rx="1" class="pr-k"/>
+<rect x="64.0" y="472.0" width="14.0" height="112.0" rx="1" class="pr-o"/>
+<rect x="96.0" y="472.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="116.0" y="472.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="140.0" y="472.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="160.0" y="472.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="184.0" y="472.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<rect x="204.0" y="472.0" width="14.0" height="112.0" rx="1" class="pr-b"/>
+<text x="44.0" y="602.0" class="pr-label" text-anchor="start">id</text>
+<text x="64.0" y="602.0" class="pr-label" text-anchor="start">key</text>
+<text x="96.0" y="602.0" class="pr-label" text-anchor="start">2 dims × 3 embeddings</text>
+<rect x="20" y="700" width="272" height="300" rx="14" class="pr-card"/>
+<text x="44.0" y="736.0" class="pr-num" text-anchor="start">03</text>
+<text x="44.0" y="764.0" class="pr-title" text-anchor="start">ggrust</text>
+<text x="44.0" y="786.0" class="pr-note" text-anchor="start">rendered in Rust</text>
+<line x1="44" y1="952" x2="268" y2="952" class="pr-rule"/>
+<text x="44.0" y="978.0" class="pr-stat" text-anchor="start">PlotSpec</text>
+<rect x="90.0" y="804" width="132" height="132" rx="6" class="pr-plot"/>
+<circle cx="124.2" cy="847.9" r="1.96" class="pr-o"/>
+<circle cx="154.0" cy="832.6" r="2.39" class="pr-o"/>
+<circle cx="124.2" cy="838.0" r="1.64" class="pr-o"/>
+<circle cx="131.7" cy="850.6" r="2.75" class="pr-o"/>
+<circle cx="120.9" cy="826.0" r="1.47" class="pr-o"/>
+<circle cx="121.2" cy="841.6" r="2.49" class="pr-o"/>
+<circle cx="111.6" cy="884.7" r="1.55" class="pr-o"/>
+<circle cx="112.0" cy="845.6" r="2.74" class="pr-o"/>
+<circle cx="128.2" cy="834.8" r="2.58" class="pr-o"/>
+<circle cx="138.6" cy="845.5" r="2.43" class="pr-o"/>
+<circle cx="148.0" cy="838.5" r="2.04" class="pr-o"/>
+<circle cx="135.2" cy="831.1" r="2.26" class="pr-o"/>
+<circle cx="121.8" cy="843.3" r="2.28" class="pr-o"/>
+<circle cx="126.0" cy="847.6" r="2.36" class="pr-o"/>
+<circle cx="152.7" cy="849.3" r="2.49" class="pr-o"/>
+<circle cx="115.6" cy="860.6" r="2.28" class="pr-o"/>
+<circle cx="159.8" cy="863.7" r="1.56" class="pr-b"/>
+<circle cx="179.8" cy="854.4" r="2.31" class="pr-b"/>
+<circle cx="171.7" cy="857.7" r="2.45" class="pr-b"/>
+<circle cx="164.3" cy="857.0" r="2.77" class="pr-b"/>
+<circle cx="179.7" cy="858.3" r="1.87" class="pr-b"/>
+<circle cx="176.5" cy="850.8" r="1.68" class="pr-b"/>
+<circle cx="193.4" cy="848.7" r="2.08" class="pr-b"/>
+<circle cx="187.5" cy="851.3" r="2.40" class="pr-b"/>
+<circle cx="183.5" cy="866.8" r="2.60" class="pr-b"/>
+<circle cx="199.6" cy="846.3" r="1.99" class="pr-b"/>
+<circle cx="171.3" cy="852.5" r="1.64" class="pr-b"/>
+<circle cx="158.4" cy="857.2" r="2.66" class="pr-b"/>
+<circle cx="173.1" cy="833.3" r="1.84" class="pr-b"/>
+<circle cx="185.7" cy="866.3" r="1.84" class="pr-b"/>
+<circle cx="182.4" cy="866.8" r="2.34" class="pr-b"/>
+<circle cx="170.0" cy="857.1" r="2.65" class="pr-b"/>
+<circle cx="164.3" cy="897.8" r="1.55" class="pr-k"/>
+<circle cx="174.4" cy="903.0" r="1.50" class="pr-k"/>
+<circle cx="148.3" cy="886.6" r="1.89" class="pr-k"/>
+<circle cx="152.6" cy="897.2" r="1.64" class="pr-k"/>
+<circle cx="149.6" cy="899.7" r="2.63" class="pr-k"/>
+<circle cx="152.5" cy="904.5" r="1.51" class="pr-k"/>
+<circle cx="143.6" cy="891.2" r="2.35" class="pr-k"/>
+<circle cx="140.6" cy="884.2" r="2.82" class="pr-k"/>
+<circle cx="149.0" cy="893.0" r="2.12" class="pr-k"/>
+<circle cx="152.8" cy="900.4" r="2.12" class="pr-k"/>
+<circle cx="150.5" cy="893.0" r="1.83" class="pr-k"/>
+<circle cx="142.2" cy="911.7" r="2.19" class="pr-k"/>
+<circle cx="137.9" cy="888.1" r="2.01" class="pr-k"/>
+<circle cx="158.4" cy="878.2" r="1.57" class="pr-k"/>
+<circle cx="168.4" cy="892.5" r="1.63" class="pr-k"/>
+<circle cx="137.0" cy="903.0" r="2.75" class="pr-k"/>
+<line x1="156.0" y1="328" x2="156.0" y2="352" class="pr-arrow"/>
+<path d="M152.0,345 L156.0,352 L160.0,345" class="pr-arrow"/>
+<line x1="156.0" y1="668" x2="156.0" y2="692" class="pr-arrow"/>
+<path d="M152.0,685 L156.0,692 L160.0,685" class="pr-arrow"/>
+</svg>
+<p>For <code class="docutils literal notranslate"><span class="pre">cl.umap(data,</span> <span class="pre">&quot;sample&quot;)</span></code> on the bone marrow dataset, the frame keeps 8 of the
+object’s columns: the barcode, the key and two dimensions of each embedding. The 23,427
+genes stay where they are.</p>
+<section id="example-100k-cells">
+<h2>Example: 100k cells<a class="headerlink" href="#example-100k-cells" title="Link to this heading">#</a></h2>
+<p>Using <a class="reference external" href="https://cellxgene.cziscience.com/collections/9432ae97-4803-4b9f-8f64-2b41e42ad3cb">Human Breast Cancer Single Cell Atlas</a>.</p>
+<figure class="cl-figure align-default" id="id1">
+<a class="reference internal image-reference" href="_images/breast_cancer_atlas_umap.png"><img alt="_images/breast_cancer_atlas_umap.png" src="_images/breast_cancer_atlas_umap.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">UMAP of the Human Breast Cancer Single Cell Atlas, about 100k cells.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-100k-cells">Example: 100k cells</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, datavil.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

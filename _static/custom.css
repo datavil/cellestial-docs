@@ -1,0 +1,836 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Inter+Tight:wght@500;600&family=Space+Grotesk:wght@600&display=swap');
+
+/* ── datavil.org design tokens ──────────────────────────────────────────────
+   Light is datavil.org's "Lilac Hatch", dark its "Night Halftone". The same
+   five stops (paper, light, mid, strong, ink) drive both, as on the landing page. */
+html[data-theme="light"] {
+    --cl-paper: #f8f2fc; --cl-s1: #dcc7ee; --cl-s2: #a885d5; --cl-accent: #6943a8; --cl-ink: #24133f;
+    --cl-card: color-mix(in srgb, #ffffff 70%, var(--cl-paper));
+    --cl-code: #ffffff;
+}
+html[data-theme="dark"] {
+    --cl-paper: #0b0d1a; --cl-s1: #1e2a5a; --cl-s2: #3a6be1; --cl-accent: #8fd4fe; --cl-ink: #e6f7ff;
+    --cl-card: #141830;
+    --cl-code: #10142a;
+}
+html[data-theme] {
+    --cl-ink-soft: color-mix(in srgb, var(--cl-ink) 70%, var(--cl-paper));
+    --cl-ink-faint: color-mix(in srgb, var(--cl-ink) 30%, var(--cl-paper));
+    --cl-rule: color-mix(in srgb, var(--cl-ink) 16%, var(--cl-paper));
+    --cl-tint: color-mix(in srgb, var(--cl-accent) 12%, transparent);
+    --cl-mono: "DM Mono", ui-monospace, monospace;
+    --cl-display: "Inter Tight", "DM Sans", sans-serif;
+
+    --pst-font-family-base: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --pst-font-family-heading: var(--cl-display);
+    --pst-font-family-monospace: var(--cl-mono);
+    --pst-font-weight-heading: 600;
+
+    --pst-color-background: var(--cl-paper);
+    --pst-color-on-background: var(--cl-card);
+    --pst-color-surface: var(--cl-card);
+    --pst-color-on-surface: var(--cl-ink);
+    --pst-color-text-base: var(--cl-ink);
+    --pst-color-text-muted: var(--cl-ink-soft);
+    --pst-color-heading: var(--cl-ink);
+    --pst-color-border: var(--cl-rule);
+    --pst-color-shadow: rgba(0, 0, 0, 0.06);
+    --pst-color-primary: var(--cl-accent);
+    --pst-color-secondary: var(--cl-accent);
+    --pst-color-accent: var(--cl-accent);
+    --pst-color-link: var(--cl-accent);
+    --pst-color-link-hover: var(--cl-ink);
+    --pst-color-inline-code: var(--cl-ink);
+    --pst-color-inline-code-links: var(--cl-accent);
+    --pst-color-target: var(--cl-tint);
+    --pst-color-table-heading-bg: var(--cl-card);
+    --pst-color-table-row-hover-bg: var(--cl-tint);
+
+    /* sphinx-design tabs and cards */
+    --sd-color-tabs-label-active: var(--cl-ink);
+    --sd-color-tabs-label-hover: var(--cl-ink);
+    --sd-color-tabs-label-inactive: var(--cl-ink-soft);
+    --sd-color-tabs-underline-active: var(--cl-accent);
+    --sd-color-tabs-underline-hover: var(--cl-ink-faint);
+    --sd-color-tabs-underline: var(--cl-rule);
+    --sd-color-card-border: var(--cl-rule);
+}
+
+body { font-weight: 400; letter-spacing: -0.005em; }
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.bd-header {
+    background: color-mix(in srgb, var(--cl-paper) 86%, transparent) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cl-rule);
+    box-shadow: none !important;
+}
+.bd-header .navbar-brand .logo__title {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+    color: var(--cl-ink);
+}
+.bd-header .navbar-brand img { height: 28px; }
+.bd-header .navbar-nav .nav-link,
+.bd-header .navbar-nav .dropdown-toggle {
+    font: 500 0.74rem var(--cl-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cl-ink-soft);
+}
+.bd-header .navbar-nav .nav-link:hover,
+.bd-header .navbar-nav .current > .nav-link { color: var(--cl-ink); }
+.bd-header .navbar-nav li a.nav-link:hover,
+.bd-header .navbar-nav .current > .nav-link { text-decoration: none; box-shadow: inset 0 -2px 0 var(--cl-accent); }
+/* inside the More menu a link spans the menu, so no underline: tint on hover, a left bar for the current page */
+.bd-header ul.navbar-nav .dropdown-menu li a.nav-link.dropdown-item,
+.bd-header ul.navbar-nav .dropdown-menu li a.nav-link.dropdown-item:hover,
+.bd-header ul.navbar-nav .dropdown-menu li a.nav-link.dropdown-item:focus { box-shadow: none; text-decoration: none; }
+.bd-header ul.navbar-nav .dropdown-menu li a.nav-link.dropdown-item::before,
+.bd-header ul.navbar-nav .dropdown-menu li a.nav-link.dropdown-item::after { content: none; }
+.bd-header ul.navbar-nav .dropdown-menu li a.nav-link.dropdown-item:hover,
+.bd-header ul.navbar-nav .dropdown-menu li a.nav-link.dropdown-item:focus { background: var(--cl-tint); color: var(--cl-ink); }
+.bd-header ul.navbar-nav .dropdown-menu li.current > a.nav-link.dropdown-item { color: var(--cl-accent); box-shadow: inset 2px 0 0 var(--cl-accent); }
+.search-button-field {
+    border: 1px solid var(--cl-rule) !important;
+    border-radius: 999px !important;
+    background: var(--cl-card) !important;
+    font-family: var(--cl-mono);
+    font-size: 0.78rem;
+}
+
+/* Move theme switch button to the right */
+.theme-switch-button {
+    margin-left: auto !important;
+    order: 999 !important;
+}
+
+/* Ensure navbar flex layout */
+nav.navbar {
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Force the right-side icons to the far right */
+.bd-header .navbar-end {
+    justify-content: flex-end !important;
+    flex-grow: 1;
+}
+
+/* Ensure the center doesn't take up space if empty */
+.bd-header .navbar-center {
+    flex-grow: 1;
+}
+
+/* Hide the automatically generated nav links but keep the container */
+.bd-navbar-nav .nav-item:not(:first-child) {
+    display: none;
+}
+
+/* Remove the left sidebar column and stretch content */
+.primary-sidebar {
+    display: none !important;
+}
+
+.bd-main .bd-content .bd-article-container {
+  max-width: 100%;  /* default is 60em */
+}
+
+/* ── Typography ────────────────────────────────────────────────────────── */
+.bd-content h1,
+.bd-content h2,
+.bd-content h3 { letter-spacing: -0.03em; }
+.bd-content h1 { font-size: clamp(2.2rem, 4vw, 3.1rem); margin-bottom: 0.75rem; }
+.bd-content h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--cl-rule);
+}
+.bd-content h3 { font-size: 1.3rem; }
+
+.bd-content h2,
+.bd-content h3,
+.bd-content h4,
+.bd-content h5,
+.bd-content h6 {
+    margin: 1.25rem 0 0.75rem !important;
+}
+.bd-content section > h2 { margin-top: 3rem !important; }
+
+.bd-content a { text-underline-offset: 0.18em; }
+a.reference.external { font-weight: 500; }
+
+/* external code references underline color to text color */
+a.reference.external code {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+}
+
+.gray {
+    color: var(--cl-ink-faint) !important;
+    font-weight: 500;
+    font-size: 0.55em;
+    letter-spacing: 0;
+    margin-left: 0.3ch;
+    vertical-align: 0.35em;
+}
+
+/* "On this page" sidebar */
+.bd-sidebar-secondary {
+    background: transparent;
+    font-size: 0.85rem;
+}
+.bd-sidebar-secondary .onthispage {
+    font: 500 0.7rem var(--cl-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cl-ink-soft);
+}
+.bd-sidebar-secondary .nav-link { color: var(--cl-ink-soft); }
+.bd-sidebar-secondary .nav-link:hover { color: var(--cl-ink); }
+.bd-sidebar-secondary .nav-link.active { color: var(--cl-ink); font-weight: 500; box-shadow: inset 2px 0 0 var(--cl-accent); }
+
+/* ── Code ──────────────────────────────────────────────────────────────── */
+code,
+pre,
+.highlight pre,
+.literal-block,
+tt {
+    font-family: var(--cl-mono) !important;
+    font-weight: 400 !important;
+}
+pre, .highlight pre { font-size: 0.85rem !important; line-height: 1.6; }
+
+code.literal,
+tt.literal {
+    padding: 0.1em 0.35em;
+    border: 0;
+    border-radius: 4px;
+    background: var(--cl-tint);
+    color: var(--cl-ink);
+    font-size: 0.88em;
+}
+a code.literal,
+a tt.literal {
+    background: transparent;
+    color: var(--cl-accent);
+    text-decoration: none;
+}
+
+table.autosummary a {
+    text-decoration: none;
+}
+
+/*remove code line numbers*/
+.linenos {
+    display: none !important;
+}
+
+/* code blocks: one card style in both themes, whatever the pygments style */
+div.highlight,
+.highlight-default {
+    background: transparent !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
+div.highlight pre,
+html[data-theme] .highlight pre {
+    background: var(--cl-code) !important;
+    border: 1px solid var(--cl-rule) !important;
+    border-radius: 12px;
+    box-shadow: none !important;
+    padding: 0.9rem 1.2rem !important;
+}
+
+.jupyter_container .cell_input.code_cell,
+.jupyter_container .cell_input.code_cell > div[class^="highlight-"],
+.jupyter_container .cell_input.code_cell div.highlight,
+.jupyter_container .cell_input.code_cell pre {
+    border-radius: 12px !important;
+}
+
+.jupyter_container .cell_input.code_cell {
+    overflow: hidden !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+/* line highlight */
+div.highlight .hll {
+    background-color: var(--cl-tint) !important;
+}
+
+/* Ensure the main container background is also clear */
+.output.text_html {
+    background: transparent !important;
+}
+
+/* dataframe schema borders */
+.bd-content div.cell_output table.dataframe thead tr {
+  background-color: var(--pst-color-table-heading-bg);
+  border-bottom: 1px solid var(--cl-ink-faint);
+}
+
+/* ── API pages ─────────────────────────────────────────────────────────── */
+/* Make Type Hints thinner and slightly smaller */
+.sig-param .api-type-hint {
+    font-weight: 300 !important;
+    font-size: 0.9em;
+    color: var(--cl-ink-soft);
+}
+
+/* Make Default Values (after the '=') thinner */
+.sig-param .default_value {
+    font-weight: 300 !important;
+    color: var(--cl-ink-soft);
+}
+
+dl.field-list dd ul {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;
+}
+.field-list ul li {
+    padding-left: 0;
+    margin-left: 0;
+    margin-bottom: 0.8rem;
+}
+
+table.autosummary {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+}
+table.autosummary td {
+    border-color: var(--cl-rule) !important;
+    padding: 0.55rem 0.75rem !important;
+    vertical-align: top;
+}
+table.autosummary td:first-child {
+    width: 300px;
+}
+table.autosummary td:first-child code { background: transparent; }
+
+@media (max-width: 640px) {
+    table.autosummary td:first-child {
+        width: 235px;
+    }
+}
+
+table.autosummary td:last-child {
+    width: auto;
+    color: var(--cl-ink-soft);
+}
+
+dt.sig {
+    background-color: transparent !important;
+    border-left: 2px solid var(--cl-accent);
+    padding-left: 0.75rem !important;
+}
+
+/* Type hints in function signatures */
+.sig .n {
+    color: var(--cl-accent);
+    font-weight: 500;
+}
+
+.sig .n:first-child {
+    color: inherit;
+    font-weight: inherit;
+}
+
+.sig-param .reference.external {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sig-return-typehint .reference.external {
+    color: inherit;
+    text-decoration: none;
+}
+
+.api-issue-button,
+.api-issue-button:link,
+.api-issue-button:visited {
+    background-color: var(--cl-ink) !important;
+    border-color: var(--cl-ink) !important;
+    color: var(--cl-paper) !important;
+    border-radius: 999px !important;
+    font-weight: 500;
+}
+
+.api-issue-button:hover {
+    background-color: var(--cl-accent) !important;
+    border-color: var(--cl-accent) !important;
+    color: var(--cl-paper) !important;
+}
+
+/* ── Tabs ──────────────────────────────────────────────────────────────── */
+.sd-tab-set > label.sd-tab-label {
+    font: 500 0.72rem var(--cl-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.9rem;
+}
+.sd-tab-set > input:checked + .sd-tab-label {
+    color: var(--cl-ink) !important;
+}
+.sd-tab-content {
+    border: 1px solid var(--cl-rule) !important;
+    border-radius: 14px;
+    background: var(--cl-card);
+    box-shadow: none !important;
+    padding: 1rem !important;
+    color: var(--pst-color-text-base) !important;
+}
+
+/* Show code toggles: GitHub readme style */
+details.sd-dropdown,
+.bd-content details.sd-dropdown.sd-card {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    margin: 0.5rem 0 0.25rem !important;
+    padding: 0 !important;
+}
+
+details.sd-dropdown summary.sd-summary-title {
+    display: inline-flex !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    font-family: var(--cl-mono) !important;
+    font-size: 0.74rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cl-ink-soft) !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    transition: color 0.15s ease;
+    justify-content: flex-start !important;
+    gap: 0.35em;
+}
+
+details.sd-dropdown summary.sd-summary-title:hover {
+    color: var(--cl-accent) !important;
+}
+
+details.sd-dropdown summary.sd-summary-title .sd-summary-state-marker {
+    order: -1;
+}
+
+/* "Copy code" sits beside "Show code" */
+details.sd-dropdown summary.sd-summary-title .sd-summary-text {
+    flex-grow: 0;
+}
+
+details.sd-dropdown summary.sd-summary-title .cl-copy-code {
+    margin-left: 0.9em;
+    padding: 0 0 0 0.9em;
+    border: none;
+    border-left: 1px solid var(--cl-rule);
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--cl-ink-soft);
+    cursor: pointer;
+}
+
+details.sd-dropdown summary.sd-summary-title .cl-copy-code:hover {
+    color: var(--cl-accent);
+}
+
+details.sd-dropdown summary.sd-summary-title .sd-summary-state-marker svg {
+    width: 0.65em;
+    height: 0.65em;
+    opacity: 1;
+    fill: currentColor;
+    transition: transform 0.2s ease, opacity 0.15s ease;
+}
+
+details.sd-dropdown .sd-summary-content,
+details.sd-dropdown.sd-card summary.sd-card-header + div.sd-summary-content {
+    padding: 0 !important;
+    border: none !important;
+    border-left: none !important;
+    background: transparent !important;
+    margin-top: 0.3rem !important;
+    margin-left: 1.1em !important;
+}
+
+/* Type hint toggle */
+body.hide-types em.sig-param > .p,
+body.hide-types em.sig-param > .p + .w,
+body.hide-types em.sig-param > .p ~ .n,
+body.hide-types .sig-return {
+    display: none;
+}
+
+h1:has(button.type-toggle) {
+    display: flex;
+    align-items: center;
+}
+
+button.type-toggle {
+    margin-left: auto;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid var(--cl-ink-faint);
+    padding: 0.25em 0.9em;
+    font-family: var(--cl-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cl-ink-soft);
+    cursor: pointer;
+    user-select: none;
+    background: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+button.type-toggle:hover {
+    color: var(--cl-ink);
+    border-color: var(--cl-ink);
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+.bd-footer {
+    border-top: 1px solid var(--cl-rule);
+    background: transparent;
+    font: 0.74rem var(--cl-mono);
+    color: var(--cl-ink-soft);
+}
+
+/* ── Home page hero ────────────────────────────────────────────────────── */
+.cl-hero-art {
+    float: right;
+    position: relative;
+    /* about as tall as the hero text beside it, so the next section starts below both */
+    width: min(32%, 340px);
+    aspect-ratio: 1;
+    margin: 2.2rem 0 1.5rem 2.5rem;
+    border: 1px solid var(--cl-rule);
+    border-radius: 18px;
+    /* plain tint: a dot texture behind a logo made of dots competes with it */
+    background: radial-gradient(circle at 50% 50%, var(--cl-tint), transparent 70%), var(--cl-card);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+.cl-hero-art img {
+    position: relative;
+    width: 60%;
+    height: auto;
+    /* the C's weight sits left of its box; nudge it to look centred */
+    transform: translateX(4%);
+}
+
+.cl-eyebrow {
+    margin: 2.2rem 0 0.4rem;
+    font: 500 0.74rem var(--cl-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cl-accent);
+}
+.bd-article:has(.cl-hero-art) > section > h1 {
+    font-size: clamp(3rem, 7vw, 5.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    margin: 0 0 1rem;
+}
+.cl-lead {
+    font-family: var(--cl-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.9rem;
+}
+.cl-lead em { font-style: normal; color: var(--cl-accent); }
+.cl-intro {
+    max-width: 34rem;
+    color: var(--cl-ink-soft);
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+.cl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.4rem 0 1rem;
+}
+.cl-btn,
+.cl-btn:link,
+.cl-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.2rem;
+    border: 1px solid var(--cl-ink-faint);
+    border-radius: 999px;
+    color: var(--cl-ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.cl-btn:hover { border-color: var(--cl-ink); color: var(--cl-ink); }
+.cl-btn-primary,
+.cl-btn-primary:link,
+.cl-btn-primary:visited {
+    background: var(--cl-ink);
+    border-color: var(--cl-ink);
+    color: var(--cl-paper);
+}
+.cl-btn-primary:hover { background: var(--cl-accent); border-color: var(--cl-accent); color: var(--cl-paper); }
+
+.cl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    list-style: none;
+    font: 0.72rem var(--cl-mono);
+    letter-spacing: 0.04em;
+    color: var(--cl-ink-soft);
+}
+.cl-meta li { margin: 0; }
+.cl-meta a { color: var(--cl-ink-soft); text-decoration: none; }
+.cl-meta a:hover { color: var(--cl-ink); }
+.cl-meta b { color: var(--cl-ink); font-weight: 500; }
+
+/* Inline SVG sketches (philosophy.svg, performance.svg; built by design/<page>/build.py) */
+html[data-theme="light"] .cl-sketch { --pr-o: #ef6505; --pr-b: #0161bd; --pr-k: #24133f; }
+html[data-theme="dark"] .cl-sketch { --pr-o: #ff772f; --pr-b: #047df1; --pr-k: #e6f7ff; }
+.cl-sketch { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
+.cl-sketch-narrow { display: none; max-width: 480px; margin-inline: auto; }
+@media (max-width: 768px) {
+    .cl-sketch-wide { display: none; }
+    .cl-sketch-narrow { display: block; }
+}
+.cl-sketch .pr-card { fill: var(--cl-card); stroke: var(--cl-rule); }
+.cl-sketch .pr-num { font: 500 11px var(--cl-mono); letter-spacing: .12em; fill: var(--cl-accent); }
+.cl-sketch .pr-title { font: 600 20px var(--cl-display); letter-spacing: -.02em; fill: var(--cl-ink); }
+.cl-sketch .pr-soft { fill: var(--cl-ink-faint); }
+.cl-sketch .pr-note { font: 400 11px var(--cl-mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--cl-ink-soft); }
+.cl-sketch .pr-chip { fill: var(--cl-code); stroke: var(--cl-rule); }
+.cl-sketch .pr-chip-on { fill: var(--cl-tint); stroke: none; }
+.cl-sketch .pr-code { font: 400 12px var(--cl-mono); fill: var(--cl-ink); }
+.cl-sketch .pr-plus { font: 500 12px var(--cl-mono); fill: var(--cl-accent); }
+.cl-sketch .pr-faint { fill: var(--cl-ink-faint); }
+.cl-sketch .pr-strike { stroke: var(--cl-ink-faint); stroke-width: 1.2; }
+.cl-sketch .pr-arrow { fill: none; stroke: var(--cl-ink-soft); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.cl-sketch .pr-plot { fill: var(--cl-code); stroke: var(--cl-rule); }
+.cl-sketch .pr-type { font: 500 11px var(--cl-mono); fill: var(--cl-accent); }
+.cl-sketch .pr-ns { font: 500 20px var(--cl-mono); fill: var(--cl-accent); }
+.cl-sketch .pr-o { fill: var(--pr-o); }
+.cl-sketch .pr-b { fill: var(--pr-b); }
+.cl-sketch .pr-k { fill: var(--pr-k); }
+.cl-sketch .pr-off { fill: var(--cl-rule); }
+.cl-sketch .pr-matrix { fill: var(--cl-tint); stroke: var(--cl-rule); }
+.cl-sketch .pr-label { font: 400 10px var(--cl-mono); letter-spacing: .04em; fill: var(--cl-ink-soft); }
+.cl-sketch .pr-stat { font: 500 12px var(--cl-mono); fill: var(--cl-ink); }
+.cl-sketch .pr-rule { stroke: var(--cl-rule); }
+
+/* Migrating from Scanpy: before/after cards */
+.cl-diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0 2rem;
+}
+@media (max-width: 1100px) { .cl-diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cl-diff-grid { grid-template-columns: minmax(0, 1fr); } }
+.cl-diff {
+    padding: 1.1rem 1.2rem 1.2rem;
+    background: var(--cl-card);
+    border: 1px solid var(--cl-rule);
+    border-radius: 14px;
+}
+.cl-diff p { margin: 0; }
+.cl-diff-head {
+    font-family: var(--cl-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    color: var(--cl-ink);
+    margin-bottom: .8rem !important;
+}
+.cl-diff-head span {
+    display: block;
+    margin-bottom: .35rem;
+    font: 500 .68rem var(--cl-mono);
+    letter-spacing: .12em;
+    color: var(--cl-accent);
+}
+.cl-diff-pair {
+    padding: .4rem 0 .45rem;
+    border-top: 1px solid var(--cl-rule);
+}
+.cl-diff-pair span {
+    display: block;
+    margin-bottom: .1rem;
+    font: 400 .62rem var(--cl-mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--cl-ink-faint);
+}
+.cl-diff-pair code {
+    font-family: var(--cl-mono);
+    font-size: .78rem;
+    background: none;
+    border: none;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+.cl-diff-pair code.cl-was { color: var(--cl-ink-soft); text-decoration: line-through; text-decoration-color: var(--cl-ink-faint); }
+.cl-diff-pair code.cl-now { color: var(--cl-accent); font-weight: 500; }
+.cl-diff-text {
+    margin-top: .8rem !important;
+    padding-top: .8rem;
+    border-top: 1px solid var(--cl-rule);
+    font-size: .86rem;
+    line-height: 1.5;
+    color: var(--cl-ink-soft);
+}
+
+/* Migrating from Scanpy: function reference table */
+table.cl-map-table th {
+    font-family: var(--cl-mono);
+    font-size: .7rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--cl-ink-soft);
+}
+table.cl-map-table td:first-child code {
+    background: none;
+    color: var(--cl-ink-soft);
+}
+table.cl-map-table td:nth-child(2) code {
+    background: var(--cl-tint);
+    color: var(--cl-accent);
+    font-weight: 500;
+}
+
+/* A figure shown as a card with a mono caption */
+figure.cl-figure {
+    margin: 1.5rem 0 2rem;
+    padding: 1rem;
+    background: var(--cl-card);
+    border: 1px solid var(--cl-rule);
+    border-radius: 14px;
+}
+figure.cl-figure img { border-radius: 8px; }
+figure.cl-figure figcaption {
+    margin-top: .75rem;
+    font-family: var(--cl-mono);
+    font-size: .74rem;
+    letter-spacing: .04em;
+    color: var(--cl-ink-soft);
+}
+figure.cl-figure figcaption p { margin: 0; }
+
+/* sections after the hero start below the art */
+.bd-article:has(.cl-hero-art) section#installation { clear: both; }
+
+@media (max-width: 768px) {
+    /* the header already shows the mark on phones */
+    .cl-hero-art { display: none; }
+}
+
+/* ── Mobile fallbacks ──────────────────────────────────────────────────── */
+.mobile-plot {
+    display: none;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.mobile-experience-notice {
+    display: none;
+    margin: 1rem 0;
+    padding: 0.75rem 0.9rem;
+    border-left: 3px solid var(--cl-accent);
+    background: var(--cl-card);
+    color: var(--cl-ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.mobile-api-warning {
+    display: none;
+    margin: 1rem 0;
+    padding: 0.75rem 0.9rem;
+    border-left: 3px solid #b42318;
+    background: #fef3f2;
+    color: #7a271a;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+html[data-theme="dark"] .mobile-api-warning {
+    background: rgba(180, 35, 24, 0.18);
+    color: #fda29b;
+}
+
+@media (max-width: 640px) {
+    .mobile-experience-notice,
+    .mobile-api-warning {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .desktop-plot {
+        display: none !important;
+    }
+
+    .mobile-plot {
+        display: block;
+    }
+}
+
+/* ── Thumbnails for API links (sphinx/_ext/api_thumbnails.py) ──────────── */
+/* on hover with a mouse */
+.api-figure-tooltip {
+    position: fixed;
+    z-index: 1100;
+    width: 360px;
+    padding: 6px;
+    border: 1px solid var(--cl-rule);
+    border-radius: 0.75rem;
+    background: var(--cl-card);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.24);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.api-figure-tooltip.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.api-figure-tooltip img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
+/* inline on touch screens, where there is no hover */
+table.autosummary img.api-thumbnail-inline {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin-top: 0.4rem;
+    border: 1px solid var(--cl-rule);
+    border-radius: 6px;
+}

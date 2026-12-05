@@ -501,40 +501,24 @@ button.type-toggle:hover {
 .cl-hero-art {
     float: right;
     position: relative;
-    width: min(40%, 420px);
+    /* about as tall as the hero text beside it, so the next section starts below both */
+    width: min(32%, 340px);
     aspect-ratio: 1;
-    margin: 0.5rem 0 1.5rem 2.5rem;
+    margin: 2.2rem 0 1.5rem 2.5rem;
     border: 1px solid var(--cl-rule);
     border-radius: 18px;
-    background: var(--cl-card);
+    /* plain tint: a dot texture behind a logo made of dots competes with it */
+    background: radial-gradient(circle at 50% 50%, var(--cl-tint), transparent 70%), var(--cl-card);
     overflow: hidden;
     display: grid;
     place-items: center;
 }
-/* halftone dot field, denser toward the upper right, as on datavil.org */
-.cl-hero-art::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, var(--cl-s2) 0 1.6px, transparent 2px);
-    background-size: 9px 9px;
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 82% 18%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
-    mask-image: radial-gradient(ellipse 85% 75% at 82% 18%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
-    opacity: 0.55;
-}
 .cl-hero-art img {
     position: relative;
-    width: 62%;
+    width: 60%;
     height: auto;
-}
-.cl-hero-art .cl-hero-caption {
-    position: absolute;
-    left: 1rem;
-    bottom: 0.8rem;
-    font: 500 0.66rem var(--cl-mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--cl-ink-soft);
+    /* the C's weight sits left of its box; nudge it to look centred */
+    transform: translateX(4%);
 }
 
 .cl-eyebrow {
@@ -746,7 +730,7 @@ figure.cl-figure figcaption {
 figure.cl-figure figcaption p { margin: 0; }
 
 /* sections after the hero start below the art */
-.bd-article:has(.cl-hero-art) section#examples { clear: both; }
+.bd-article:has(.cl-hero-art) section#installation { clear: both; }
 
 @media (max-width: 768px) {
     /* the header already shows the mark on phones */

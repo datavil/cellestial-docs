@@ -3,7 +3,6 @@
    <div class="cl-hero-art" aria-hidden="true">
      <img class="only-light" src="_static/cellestial-mark-light.svg" alt="" />
      <img class="only-dark" src="_static/cellestial-mark-dark.svg" alt="" />
-     <span class="cl-hero-caption">datavil / cellestial</span>
    </div>
    <p class="mobile-experience-notice">
      <strong>For the best experience,</strong><br />

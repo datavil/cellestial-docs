@@ -1,46 +1,40 @@
 .. raw:: html
 
-   <aside class="about-card">
-     <div class="about-card-header">
-       <img src="_static/cellestial.svg" alt="" />
-       <span>Cellestial</span>
-     </div>
-     <p class="about-card-body">An interactive and highly customizable single-cell and spatial omics data visualization library in Python.</p>
-     <div class="about-card-badges">
-       <span>data visualization</span>
-       <span>python</span>
-       <span>single-cell omics</span>
-       <span>ggplot</span>
-       <span>spatial omics</span>
-       <span>interactive</span>
-     </div>
-     <a class="about-card-link" href="quickstart.html">
-       <i class="fa-solid fa-rocket" aria-hidden="true"></i>
-       <span>Go to Quickstart</span>
-       <i class="fa-solid fa-arrow-right about-card-link-arrow" aria-hidden="true"></i>
-     </a>
-     <a class="about-card-link" href="migrating_from_scanpy.html">
-       <i class="fa-solid fa-right-left" aria-hidden="true"></i>
-       <span>Migrating from Scanpy</span>
-       <i class="fa-solid fa-arrow-right about-card-link-arrow" aria-hidden="true"></i>
-     </a>
-     <a class="about-card-footer" href="https://github.com/datavil/cellestial" target="_blank" rel="noopener">
-       <i class="fa-brands fa-github" aria-hidden="true"></i>
-       <span>datavil/cellestial</span>
-     </a>
-   </aside>
-
+   <div class="cl-hero-art" aria-hidden="true">
+     <img class="only-light" src="_static/cellestial-mark-light.svg" alt="" />
+     <img class="only-dark" src="_static/cellestial-mark-dark.svg" alt="" />
+     <span class="cl-hero-caption">datavil / cellestial</span>
+   </div>
    <p class="mobile-experience-notice">
      <strong>For the best experience,</strong><br />
      browse Cellestial website on a computer.
    </p>
 
+   <p class="cl-eyebrow">Single-cell &middot; Spatial &middot; Interactive</p>
+
 Cellestial |version|
 ====================
 
-|pypi| |license| |polars| |ggrust|
+.. rst-class:: cl-lead
 
 The *grammar of graphics* for single-cell omics.
+
+.. raw:: html
+
+   <p class="cl-intro">Interactive, highly customizable plots for single-cell and spatial omics in Python.
+   AnnData, MuData and SpatialData in; ggplot-style plots with tooltips, zooming and panning out.</p>
+   <div class="cl-actions">
+     <a class="cl-btn cl-btn-primary" href="quickstart.html">Quickstart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     <a class="cl-btn" href="API.html">API reference</a>
+     <a class="cl-btn" href="migrating_from_scanpy.html">Migrating from Scanpy</a>
+   </div>
+   <ul class="cl-meta">
+     <li><a href="https://pypi.org/project/cellestial/">PyPI</a></li>
+     <li><a href="https://github.com/datavil/cellestial">GitHub</a></li>
+     <li><a href="https://opensource.org/licenses/Apache-2.0">Apache 2.0</a></li>
+     <li>Powered by <a href="https://www.pola.rs/"><b>Polars</b></a></li>
+     <li>Graphics by <a href="https://ggrust.datavil.org/"><b>ggrust</b></a></li>
+   </ul>
 
 Installation
 --------------
@@ -854,18 +848,3 @@ Cellestial is built on top of ggrust, a Grammar of Graphics library written in R
 Lets-Plot compatible Python API, including **tooltips** and **zooming and panning**.
 `ggrust API <https://ggrust.datavil.org/reference/>`_
 
-.. |pypi| image:: https://img.shields.io/pypi/v/cellestial?color=377eb8
-   :target: https://pypi.org/project/cellestial/
-   :alt: PyPI version
-
-.. |license| image:: https://img.shields.io/badge/License-Apache%202.0-ff0000
-   :target: https://opensource.org/licenses/Apache-2.0
-   :alt: License: Apache 2.0
-
-.. |polars| image:: https://img.shields.io/badge/Powered%20by-Polars-377eb8?logo=polars&logoColor=white
-   :target: https://www.pola.rs/
-   :alt: Powered by Polars
-
-.. |ggrust| image:: https://img.shields.io/badge/Graphics-ggrust-CE422B?logo=rust&logoColor=white
-   :target: https://ggrust.datavil.org/
-   :alt: Built with ggrust

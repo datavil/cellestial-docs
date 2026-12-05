@@ -121,8 +121,8 @@ html_js_files = ["custom.js"]
 html_theme_options = {
     "logo": {
         "text": "Cellestial",
-        "image_light": "_static/cellestial.svg",
-        "image_dark": "_static/cellestial.svg",
+        "image_light": "_static/cellestial-mark-light.svg",
+        "image_dark": "_static/cellestial-mark-dark.svg",
     },
     "icon_links": [
         {
@@ -155,7 +155,7 @@ html_theme_options = {
     "footer_end": ["theme-version"],
 }
 
-html_favicon = "_static/cellestial.svg"
+html_favicon = "_static/cellestial-favicon.svg"
 
 html_sidebars = {
     "**": [],  # no search, links, etc. on any page

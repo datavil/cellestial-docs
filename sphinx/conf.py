@@ -6,6 +6,7 @@ from importlib.metadata import version as get_version
 
 # Add the project root to sys.path
 sys.path.insert(0, os.path.abspath(".."))  # noqa: PTH100
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "_ext"))  # noqa: PTH100, PTH118, PTH120
 templates_path = [os.path.join(os.path.abspath("."), "_templates")]  # noqa: PTH100, PTH118
 
 # cellestial must be installed in the env
@@ -93,6 +94,7 @@ extensions = [
     "sphinx.ext.githubpages",
     "sphinx_copybutton",
     "sphinx_design",
+    "api_thumbnails",  # sphinx/_ext: hover thumbnails on the API page
 ]
 
 

@@ -789,69 +789,39 @@ html[data-theme="dark"] .mobile-api-warning {
     }
 }
 
-/* ── First-figure previews for API links ───────────────────────────────── */
+/* ── Thumbnails for API links (sphinx/_ext/api_thumbnails.py) ──────────── */
+/* on hover with a mouse */
 .api-figure-tooltip {
     position: fixed;
     z-index: 1100;
-    overflow: hidden;
+    width: 360px;
+    padding: 6px;
     border: 1px solid var(--cl-rule);
     border-radius: 0.75rem;
-    background: var(--pst-color-on-background, #ffffff);
+    background: var(--cl-card);
     box-shadow: 0 12px 32px rgba(15, 23, 42, 0.24);
     opacity: 0;
     pointer-events: none;
     transform: translateY(4px);
-    transition: opacity 0.12s ease, transform 0.12s ease,
-        width 0.12s ease, height 0.12s ease;
+    transition: opacity 0.12s ease, transform 0.12s ease;
 }
-
-.api-figure-tooltip::before {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: var(--pst-color-text-muted);
-    content: "Loading preview\2026";
-    font-family: var(--cl-mono);
-    font-size: 0.8rem;
-}
-
 .api-figure-tooltip.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
-
-.api-figure-tooltip-frame {
-    width: 720px;
-    height: var(--api-figure-frame-height, 500px);
-    border: 0;
-    opacity: 0;
-    pointer-events: none;
-    transform: scale(var(--api-figure-preview-scale));
-    transform-origin: top left;
+.api-figure-tooltip img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
 }
 
-.api-figure-tooltip.is-ready::before {
-    content: none;
-}
-
-.api-figure-tooltip.is-ready .api-figure-tooltip-frame {
-    opacity: 1;
-}
-
-.api-figure-preview-document,
-.api-figure-preview-document body {
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    background: var(--pst-color-on-background, #ffffff) !important;
-}
-
-.api-figure-preview-content {
-    width: max-content;
-    min-width: 100%;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
+/* inline on touch screens, where there is no hover */
+table.autosummary img.api-thumbnail-inline {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin-top: 0.4rem;
+    border: 1px solid var(--cl-rule);
+    border-radius: 6px;
 }

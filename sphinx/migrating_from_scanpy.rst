@@ -107,6 +107,9 @@ Function Reference
    * - ``sc.pl.embedding``
      - ``cl.dimensional`` / ``cl.dimensionals``
      - ``basis=`` → ``embedding_key=``.
+   * - ``sc.pl.embedding_density``
+     - ``cl.embedding_density``
+     - ``basis=`` → ``embedding_key=``, ``groupby=`` → ``group_by=``.
    * - ``sc.pl.scatter``
      - ``cl.scatter``
      - Takes a ggrust ``aes(x=..., y=..., color=...)`` mapping.
@@ -122,6 +125,9 @@ Function Reference
    * - ``sc.pl.stacked_violin``
      - ``cl.stacked_violin``
      -
+   * - ``sc.pl.tracksplot``
+     - ``cl.tracksplot``
+     - ``var_names=`` → ``keys=``, ``groupby=`` → ``group_by=``.
    * - ``sc.pl.violin``
      - ``cl.violin`` / ``cl.violins``
      - ``keys=`` → ``key=``. Pair with ``cl.bracket`` for significance.
@@ -425,11 +431,8 @@ Saving plots
 Missing Scanpy Plot Mappings
 ----------------------------
 
-A few scanpy plotting helpers do not have a one-to-one replacement yet:
-
-- ``sc.pl.tracksplot``
-- ``sc.pl.embedding_density``
-- ``sc.pl.paga`` and other trajectory-specific helpers
+Trajectory-specific scanpy helpers, such as ``sc.pl.paga``, do not have a
+one-to-one replacement yet.
 
 Where To Next
 -------------

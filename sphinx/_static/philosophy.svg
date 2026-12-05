@@ -1,4 +1,4 @@
-<svg class="cl-principles cl-principles-wide" viewBox="0 0 944 624" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cellestial design principles: modularity, predictability, explicitness, simplicity">
+<svg class="cl-sketch cl-sketch-wide" viewBox="0 0 944 624" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cellestial design principles: modularity, predictability, explicitness, simplicity">
 <rect x="20" y="20" width="440" height="280" rx="14" class="pr-card"/>
 <text x="44.0" y="56.0" class="pr-num" text-anchor="start">01</text>
 <text x="44" y="84" class="pr-title">Modularity<tspan class="pr-soft"> over abstraction</tspan></text>
@@ -176,7 +176,7 @@
 <rect x="778.25" y="492" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
 <text x="788.2" y="509.5" class="pr-code" text-anchor="start">volcano</text>
 </svg>
-<svg class="cl-principles cl-principles-narrow" viewBox="0 0 480 1232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cellestial design principles: modularity, predictability, explicitness, simplicity">
+<svg class="cl-sketch cl-sketch-narrow" viewBox="0 0 480 1232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cellestial design principles: modularity, predictability, explicitness, simplicity">
 <rect x="20" y="20" width="440" height="280" rx="14" class="pr-card"/>
 <text x="44.0" y="56.0" class="pr-num" text-anchor="start">01</text>
 <text x="44" y="84" class="pr-title">Modularity<tspan class="pr-soft"> over abstraction</tspan></text>

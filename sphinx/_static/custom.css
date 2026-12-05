@@ -613,33 +613,56 @@ button.type-toggle:hover {
 .cl-meta a:hover { color: var(--cl-ink); }
 .cl-meta b { color: var(--cl-ink); font-weight: 500; }
 
-/* Design philosophy sketch (inline SVG from _static/philosophy.svg) */
-html[data-theme="light"] .cl-principles { --pr-o: #ef6505; --pr-b: #0161bd; --pr-k: #24133f; }
-html[data-theme="dark"] .cl-principles { --pr-o: #ff772f; --pr-b: #047df1; --pr-k: #e6f7ff; }
-.cl-principles { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
-.cl-principles-narrow { display: none; max-width: 480px; margin-inline: auto; }
+/* Inline SVG sketches (philosophy.svg, performance.svg; built by design/<page>/build.py) */
+html[data-theme="light"] .cl-sketch { --pr-o: #ef6505; --pr-b: #0161bd; --pr-k: #24133f; }
+html[data-theme="dark"] .cl-sketch { --pr-o: #ff772f; --pr-b: #047df1; --pr-k: #e6f7ff; }
+.cl-sketch { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
+.cl-sketch-narrow { display: none; max-width: 480px; margin-inline: auto; }
 @media (max-width: 768px) {
-    .cl-principles-wide { display: none; }
-    .cl-principles-narrow { display: block; }
+    .cl-sketch-wide { display: none; }
+    .cl-sketch-narrow { display: block; }
 }
-.cl-principles .pr-card { fill: var(--cl-card); stroke: var(--cl-rule); }
-.cl-principles .pr-num { font: 500 11px var(--cl-mono); letter-spacing: .12em; fill: var(--cl-accent); }
-.cl-principles .pr-title { font: 600 20px var(--cl-display); letter-spacing: -.02em; fill: var(--cl-ink); }
-.cl-principles .pr-soft { fill: var(--cl-ink-faint); }
-.cl-principles .pr-note { font: 400 11px var(--cl-mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--cl-ink-soft); }
-.cl-principles .pr-chip { fill: var(--cl-code); stroke: var(--cl-rule); }
-.cl-principles .pr-chip-on { fill: var(--cl-tint); stroke: none; }
-.cl-principles .pr-code { font: 400 12px var(--cl-mono); fill: var(--cl-ink); }
-.cl-principles .pr-plus { font: 500 12px var(--cl-mono); fill: var(--cl-accent); }
-.cl-principles .pr-faint { fill: var(--cl-ink-faint); }
-.cl-principles .pr-strike { stroke: var(--cl-ink-faint); stroke-width: 1.2; }
-.cl-principles .pr-arrow { fill: none; stroke: var(--cl-ink-soft); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.cl-principles .pr-plot { fill: var(--cl-code); stroke: var(--cl-rule); }
-.cl-principles .pr-type { font: 500 11px var(--cl-mono); fill: var(--cl-accent); }
-.cl-principles .pr-ns { font: 500 20px var(--cl-mono); fill: var(--cl-accent); }
-.cl-principles .pr-o { fill: var(--pr-o); }
-.cl-principles .pr-b { fill: var(--pr-b); }
-.cl-principles .pr-k { fill: var(--pr-k); }
+.cl-sketch .pr-card { fill: var(--cl-card); stroke: var(--cl-rule); }
+.cl-sketch .pr-num { font: 500 11px var(--cl-mono); letter-spacing: .12em; fill: var(--cl-accent); }
+.cl-sketch .pr-title { font: 600 20px var(--cl-display); letter-spacing: -.02em; fill: var(--cl-ink); }
+.cl-sketch .pr-soft { fill: var(--cl-ink-faint); }
+.cl-sketch .pr-note { font: 400 11px var(--cl-mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--cl-ink-soft); }
+.cl-sketch .pr-chip { fill: var(--cl-code); stroke: var(--cl-rule); }
+.cl-sketch .pr-chip-on { fill: var(--cl-tint); stroke: none; }
+.cl-sketch .pr-code { font: 400 12px var(--cl-mono); fill: var(--cl-ink); }
+.cl-sketch .pr-plus { font: 500 12px var(--cl-mono); fill: var(--cl-accent); }
+.cl-sketch .pr-faint { fill: var(--cl-ink-faint); }
+.cl-sketch .pr-strike { stroke: var(--cl-ink-faint); stroke-width: 1.2; }
+.cl-sketch .pr-arrow { fill: none; stroke: var(--cl-ink-soft); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.cl-sketch .pr-plot { fill: var(--cl-code); stroke: var(--cl-rule); }
+.cl-sketch .pr-type { font: 500 11px var(--cl-mono); fill: var(--cl-accent); }
+.cl-sketch .pr-ns { font: 500 20px var(--cl-mono); fill: var(--cl-accent); }
+.cl-sketch .pr-o { fill: var(--pr-o); }
+.cl-sketch .pr-b { fill: var(--pr-b); }
+.cl-sketch .pr-k { fill: var(--pr-k); }
+.cl-sketch .pr-off { fill: var(--cl-rule); }
+.cl-sketch .pr-matrix { fill: var(--cl-tint); stroke: var(--cl-rule); }
+.cl-sketch .pr-label { font: 400 10px var(--cl-mono); letter-spacing: .04em; fill: var(--cl-ink-soft); }
+.cl-sketch .pr-stat { font: 500 12px var(--cl-mono); fill: var(--cl-ink); }
+.cl-sketch .pr-rule { stroke: var(--cl-rule); }
+
+/* A figure shown as a card with a mono caption */
+figure.cl-figure {
+    margin: 1.5rem 0 2rem;
+    padding: 1rem;
+    background: var(--cl-card);
+    border: 1px solid var(--cl-rule);
+    border-radius: 14px;
+}
+figure.cl-figure img { border-radius: 8px; }
+figure.cl-figure figcaption {
+    margin-top: .75rem;
+    font-family: var(--cl-mono);
+    font-size: .74rem;
+    letter-spacing: .04em;
+    color: var(--cl-ink-soft);
+}
+figure.cl-figure figcaption p { margin: 0; }
 
 /* sections after the hero start below the art */
 .bd-article:has(.cl-hero-art) section#examples { clear: both; }

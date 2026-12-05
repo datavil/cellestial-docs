@@ -60,7 +60,7 @@ def sketch(cols, cls):
     def at(i):
         return M + (i % cols) * (PW + G), M + (i // cols) * (PH + G)
 
-    add(f'<svg class="cl-principles {cls}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" '
+    add(f'<svg class="cl-sketch {cls}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" '
         'aria-label="Cellestial design principles: modularity, predictability, explicitness, simplicity">')
 
     # 01 modularity: layers add up to the plot; no width/height parameters
@@ -116,6 +116,6 @@ def sketch(cols, cls):
     add("</svg>")
 
 
-sketch(2, "cl-principles-wide")
-sketch(1, "cl-principles-narrow")
+sketch(2, "cl-sketch-wide")
+sketch(1, "cl-sketch-narrow")
 open(sys.argv[1], "w").write("\n".join(out) + "\n")

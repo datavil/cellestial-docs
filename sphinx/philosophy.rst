@@ -3,6 +3,9 @@ Design Philosophy
 
 These design philosophies are mainly borrowed from ggplot, Zen of Python, and Rust.
 
+.. raw:: html
+   :file: _static/philosophy.svg
+
 Modularity over abstraction
 ---------------------------
 

@@ -613,6 +613,34 @@ button.type-toggle:hover {
 .cl-meta a:hover { color: var(--cl-ink); }
 .cl-meta b { color: var(--cl-ink); font-weight: 500; }
 
+/* Design philosophy sketch (inline SVG from _static/philosophy.svg) */
+html[data-theme="light"] .cl-principles { --pr-o: #ef6505; --pr-b: #0161bd; --pr-k: #24133f; }
+html[data-theme="dark"] .cl-principles { --pr-o: #ff772f; --pr-b: #047df1; --pr-k: #e6f7ff; }
+.cl-principles { display: block; width: 100%; height: auto; margin: 1.5rem 0 2rem; }
+.cl-principles-narrow { display: none; max-width: 480px; margin-inline: auto; }
+@media (max-width: 768px) {
+    .cl-principles-wide { display: none; }
+    .cl-principles-narrow { display: block; }
+}
+.cl-principles .pr-card { fill: var(--cl-card); stroke: var(--cl-rule); }
+.cl-principles .pr-num { font: 500 11px var(--cl-mono); letter-spacing: .12em; fill: var(--cl-accent); }
+.cl-principles .pr-title { font: 600 20px var(--cl-display); letter-spacing: -.02em; fill: var(--cl-ink); }
+.cl-principles .pr-soft { fill: var(--cl-ink-faint); }
+.cl-principles .pr-note { font: 400 11px var(--cl-mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--cl-ink-soft); }
+.cl-principles .pr-chip { fill: var(--cl-code); stroke: var(--cl-rule); }
+.cl-principles .pr-chip-on { fill: var(--cl-tint); stroke: none; }
+.cl-principles .pr-code { font: 400 12px var(--cl-mono); fill: var(--cl-ink); }
+.cl-principles .pr-plus { font: 500 12px var(--cl-mono); fill: var(--cl-accent); }
+.cl-principles .pr-faint { fill: var(--cl-ink-faint); }
+.cl-principles .pr-strike { stroke: var(--cl-ink-faint); stroke-width: 1.2; }
+.cl-principles .pr-arrow { fill: none; stroke: var(--cl-ink-soft); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.cl-principles .pr-plot { fill: var(--cl-code); stroke: var(--cl-rule); }
+.cl-principles .pr-type { font: 500 11px var(--cl-mono); fill: var(--cl-accent); }
+.cl-principles .pr-ns { font: 500 20px var(--cl-mono); fill: var(--cl-accent); }
+.cl-principles .pr-o { fill: var(--pr-o); }
+.cl-principles .pr-b { fill: var(--pr-b); }
+.cl-principles .pr-k { fill: var(--pr-k); }
+
 /* sections after the hero start below the art */
 .bd-article:has(.cl-hero-art) section#examples { clear: both; }
 

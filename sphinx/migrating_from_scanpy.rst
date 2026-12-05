@@ -42,21 +42,46 @@ Key Differences
 
 A handful of mental shifts cover most of the migration:
 
-- **Functions return plot objects.** ``cl.umap(...)`` returns a ggrust
-  ``PlotSpec``. Add titles, themes, scales and extra layers with ``+``.
-  The function returns the plot; display or save it explicitly as needed.
-- **One color slot is named** ``key`` **, not** ``color``. The ``key`` can be
-  either a metadata column (cluster, cell type) or a gene name; Cellestial
-  picks the right scale automatically.
-- **Multiple panels use the plural form.** Where ``sc.pl.umap`` accepts a
-  list of colors and tiles the result, Cellestial exposes a separate
-  ``cl.umaps`` (and ``cl.tsnes``, ``cl.pcas``, ``cl.violins``, ...).
-- **Snake case parameters.** ``groupby`` becomes ``group_by``,
-  ``var_names`` becomes ``keys``.
-- **Saving is a separate call.** Use ``cl.save(plot, "umap.png")`` instead of
-  passing ``save=`` to the plotting function.
-- **Interactivity is on by default.** Tooltips, zoom and pan ship with every
-  plot through the ggrust toolbar.
+.. raw:: html
+
+   <div class="cl-diff-grid">
+     <div class="cl-diff">
+       <p class="cl-diff-head"><span>01</span>Functions return plot objects</p>
+       <p class="cl-diff-pair"><span>scanpy</span><code class="cl-was">sc.pl.umap(adata)</code></p>
+       <p class="cl-diff-pair"><span>cellestial</span><code class="cl-now">cl.umap(data) + ggtitle("UMAP")</code></p>
+       <p class="cl-diff-text"><code class="literal">cl.umap(...)</code> returns a ggrust <code class="literal">PlotSpec</code>. Add titles, themes, scales and extra layers with <code class="literal">+</code>. The function returns the plot; display or save it explicitly as needed.</p>
+     </div>
+     <div class="cl-diff">
+       <p class="cl-diff-head"><span>02</span>One color slot, named key</p>
+       <p class="cl-diff-pair"><span>scanpy</span><code class="cl-was">color="leiden"</code></p>
+       <p class="cl-diff-pair"><span>cellestial</span><code class="cl-now">key="leiden"</code></p>
+       <p class="cl-diff-text">The <code class="literal">key</code> can be either a metadata column (cluster, cell type) or a gene name; Cellestial picks the right scale automatically.</p>
+     </div>
+     <div class="cl-diff">
+       <p class="cl-diff-head"><span>03</span>Multiple panels use the plural</p>
+       <p class="cl-diff-pair"><span>scanpy</span><code class="cl-was">sc.pl.umap(adata, color=[...])</code></p>
+       <p class="cl-diff-pair"><span>cellestial</span><code class="cl-now">cl.umaps(data, keys=[...])</code></p>
+       <p class="cl-diff-text">Where <code class="literal">sc.pl.umap</code> accepts a list of colors and tiles the result, Cellestial exposes a separate <code class="literal">cl.umaps</code> (and <code class="literal">cl.tsnes</code>, <code class="literal">cl.pcas</code>, <code class="literal">cl.violins</code>, ...).</p>
+     </div>
+     <div class="cl-diff">
+       <p class="cl-diff-head"><span>04</span>Snake case parameters</p>
+       <p class="cl-diff-pair"><span>scanpy</span><code class="cl-was">groupby=, var_names=</code></p>
+       <p class="cl-diff-pair"><span>cellestial</span><code class="cl-now">group_by=, keys=</code></p>
+       <p class="cl-diff-text"><code class="literal">groupby</code> becomes <code class="literal">group_by</code>, <code class="literal">var_names</code> becomes <code class="literal">keys</code>.</p>
+     </div>
+     <div class="cl-diff">
+       <p class="cl-diff-head"><span>05</span>Saving is a separate call</p>
+       <p class="cl-diff-pair"><span>scanpy</span><code class="cl-was">save="_leiden.png"</code></p>
+       <p class="cl-diff-pair"><span>cellestial</span><code class="cl-now">cl.save(plot, "umap.png")</code></p>
+       <p class="cl-diff-text">Use <code class="literal">cl.save</code> instead of passing <code class="literal">save=</code> to the plotting function.</p>
+     </div>
+     <div class="cl-diff">
+       <p class="cl-diff-head"><span>06</span>Interactive by default</p>
+       <p class="cl-diff-pair"><span>scanpy</span><code class="cl-was">static figure</code></p>
+       <p class="cl-diff-pair"><span>cellestial</span><code class="cl-now">tooltips, zoom, pan</code></p>
+       <p class="cl-diff-text">Tooltips, zoom and pan ship with every plot through the ggrust toolbar.</p>
+     </div>
+   </div>
 
 
 Function Reference
@@ -65,6 +90,7 @@ Function Reference
 .. list-table::
    :header-rows: 1
    :widths: 30 30 40
+   :class: cl-map-table
 
    * - Scanpy
      - Cellestial

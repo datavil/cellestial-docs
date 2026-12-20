@@ -6,7 +6,8 @@ Gallery
 Plots of nine datasets, each with the code that draws it.
 
 Most plots use the defaults, so they look the same in your notebook, where they also
-have tooltips and can be zoomed and panned. Click an image to enlarge it.
+have tooltips and can be zoomed and panned. A few swap the default colors for the
+``npg`` palette by adding one scale. Click an image to enlarge it.
 
 
 Embeddings
@@ -64,11 +65,13 @@ Embeddings
       :data: PBMC 3k, 2,638 cells
 
       import cellestial as cl
+      from ggrust import scale_color_npg
 
       data = cl.datasets.pbmc3k()
 
       (
           cl.umap(data, "cell_type", axis_type="arrow")
+          + scale_color_npg()
           + cl.cluster_outlines(groups=["B cells", "CD14+ Monocytes"])
       )
 
@@ -152,10 +155,11 @@ Tissue
 
       import cellestial as cl
       import squidpy as sq
+      from ggrust import scale_color_npg
 
       data = sq.datasets.visium_hne_adata()
 
-      cl.spatial(data, "cluster")
+      cl.spatial(data, "cluster") + scale_color_npg()
 
    .. gallery-plot:: spatial-lymph-node
       :title: Clusters of a lymph node
@@ -304,12 +308,17 @@ Distributions and proportions
       :data: Bone marrow, 17,041 cells
 
       import cellestial as cl
+      from ggrust import scale_fill_npg
 
       data = cl.datasets.bone_marrow()
 
-      cl.boxplot(data, "CD74", fill="cell_type_lvl1", threshold=0.1) + cl.bracket(
-          label="stars",
-          comparisons=[("B Cells", "Monocytes"), ("Monocytes", "Lymphocytes")],
+      (
+          cl.boxplot(data, "CD74", fill="cell_type_lvl1", threshold=0.1)
+          + scale_fill_npg()
+          + cl.bracket(
+              label="stars",
+              comparisons=[("B Cells", "Monocytes"), ("Monocytes", "Lymphocytes")],
+          )
       )
 
    .. gallery-plot:: ridge
@@ -317,20 +326,22 @@ Distributions and proportions
       :data: Bone marrow, 17,041 cells
 
       import cellestial as cl
+      from ggrust import scale_fill_npg
 
       data = cl.datasets.bone_marrow()
 
-      cl.ridge(data, "B2M", "cell_type_lvl1", fill="cell_type_lvl1", alpha=0.7)
+      cl.ridge(data, "B2M", "cell_type_lvl1", fill="cell_type_lvl1", alpha=0.7) + scale_fill_npg()
 
    .. gallery-plot:: violin
       :title: Violins of every cell type
       :data: PBMC 3k, 2,638 cells
 
       import cellestial as cl
+      from ggrust import scale_fill_npg
 
       data = cl.datasets.pbmc3k()
 
-      cl.violin(data, "CST3", group_by="cell_type", fill="cell_type")
+      cl.violin(data, "CST3", group_by="cell_type", fill="cell_type") + scale_fill_npg()
 
    .. gallery-plot:: bar-proportions
       :title: Clusters within each cell type

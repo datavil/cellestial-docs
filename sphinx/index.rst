@@ -105,11 +105,11 @@ Showcase
        <a class="cl-show-plot" href="gallery.html#umap-brain" hidden><img src="_static/gallery/umap-brain.webp" alt="" loading="lazy" /><span><b>Embeddings</b>2.1 million cells</span></a>
      </div>
      <div class="cl-show-card" role="group" aria-label="Spatial">
-       <a class="cl-show-plot" href="gallery.html#spatial-brain"><img class="cl-show-full" src="_static/showcase-spatial.webp" alt="" loading="lazy" /><span><b>Spatial</b>Brain section</span></a>
-       <a class="cl-show-plot" href="gallery.html#expression-brain-section" hidden><img src="_static/gallery/expression-brain-section.svg" alt="" loading="lazy" /><span><b>Spatial</b>Expression on tissue</span></a>
-       <a class="cl-show-plot" href="gallery.html#spatial-lymph-node" hidden><img src="_static/gallery/spatial-lymph-node.svg" alt="" loading="lazy" /><span><b>Spatial</b>Lymph node</span></a>
-       <a class="cl-show-plot" href="gallery.html#spatial-embryo" hidden><img src="_static/gallery/spatial-embryo.svg" alt="" loading="lazy" /><span><b>Spatial</b>Embryo</span></a>
-       <a class="cl-show-plot" href="gallery.html#spatial-tumor" hidden><img src="_static/gallery/spatial-tumor.svg" alt="" loading="lazy" /><span><b>Spatial</b>Tumor</span></a>
+       <a class="cl-show-plot" href="gallery.html#spatial-brain"><img class="cl-show-full" src="_static/showcase-spatial-brain.webp" alt="" loading="lazy" /><span><b>Spatial</b>Brain section</span></a>
+       <a class="cl-show-plot" href="gallery.html#expression-brain-section" hidden><img class="cl-show-full" src="_static/showcase-expression-brain-section.webp" alt="" loading="lazy" /><span><b>Spatial</b>Expression on tissue</span></a>
+       <a class="cl-show-plot" href="gallery.html#spatial-lymph-node" hidden><img class="cl-show-full" src="_static/showcase-spatial-lymph-node.webp" alt="" loading="lazy" /><span><b>Spatial</b>Lymph node</span></a>
+       <a class="cl-show-plot" href="gallery.html#spatial-embryo" hidden><img class="cl-show-full" src="_static/showcase-spatial-embryo.webp" alt="" loading="lazy" /><span><b>Spatial</b>Embryo</span></a>
+       <a class="cl-show-plot" href="gallery.html#spatial-tumor" hidden><img class="cl-show-full" src="_static/showcase-spatial-tumor.webp" alt="" loading="lazy" /><span><b>Spatial</b>Tumor</span></a>
      </div>
      <div class="cl-show-card" role="group" aria-label="Clusters">
        <a class="cl-show-plot" href="gallery.html#cluster-outlines"><img src="_static/gallery/cluster-outlines.svg" alt="" loading="lazy" /><span><b>Clusters</b>Cluster outlines</span></a>

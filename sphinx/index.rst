@@ -98,7 +98,7 @@ Showcase
 
    <div class="cl-show">
      <a class="cl-show-card" href="gallery.html#velocity-stream"><img src="_static/gallery/velocity-stream.svg" alt="" loading="lazy" /><span>RNA velocity</span></a>
-     <a class="cl-show-card" href="gallery.html#spatial-tumor"><img src="_static/gallery/spatial-tumor.svg" alt="" loading="lazy" /><span>Spatial</span></a>
+     <a class="cl-show-card" href="gallery.html#spatial-brain"><img class="cl-show-full" src="_static/showcase-spatial.webp" alt="" loading="lazy" /><span>Spatial</span></a>
      <a class="cl-show-card" href="gallery.html#cluster-outlines"><img src="_static/gallery/cluster-outlines.svg" alt="" loading="lazy" /><span>Cluster outlines</span></a>
      <a class="cl-show-card" href="gallery.html#annotated-heatmap"><img src="_static/gallery/annotated-heatmap.svg" alt="" loading="lazy" /><span>Annotated heatmap</span></a>
      <a class="cl-show-card" href="gallery.html#dotplot"><img src="_static/gallery/dotplot.svg" alt="" loading="lazy" /><span>Dotplot</span></a>

@@ -823,6 +823,7 @@ html[data-theme="dark"] .bd-content .cl-plot img { filter: none; }
 .cl-show-card:hover { border-color: var(--cl-accent); color: var(--cl-ink); }
 .cl-show-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 0.5rem; background: #ffffff; }
 html[data-theme="dark"] .bd-content .cl-show-card img { filter: none; border-radius: 0; }
+.cl-show-card img.cl-show-full { padding: 0; object-fit: cover; }
 .cl-show-card span { display: block; padding: 0.6rem 0.9rem; }
 .cl-more { margin: 1rem 0 0; }
 

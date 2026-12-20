@@ -9,7 +9,11 @@ A gallery plot is a card with an image, a caption and the code that draws it::
        import cellestial as cl
        ...
 
-The last expression of the code is the plot. Some of the datasets are too large
+The last expression of the code is the plot. Images are SVG. The ``:raster:`` option
+draws a WebP instead, for plots with too many points for an SVG. ``:wide:`` gives the
+card the full width.
+
+Some of the datasets are too large
 for a docs build, so building the site never draws: it uses the images committed
 in ``_static/gallery`` and warns when the code has changed since they were drawn.
 
@@ -45,6 +49,10 @@ def code_digest(code: str) -> str:
     return hashlib.sha256(code.strip().encode()).hexdigest()[:16]
 
 
+def image_name(name: str, *, raster: bool) -> str:
+    return f"{name}.webp" if raster else f"{name}.svg"
+
+
 def read_manifest() -> dict[str, str]:
     return json.loads(MANIFEST_PATH.read_text()) if MANIFEST_PATH.exists() else {}
 
@@ -57,6 +65,7 @@ class GalleryPlot(Directive):
         "title": directives.unchanged_required,
         "data": directives.unchanged_required,
         "wide": directives.flag,
+        "raster": directives.flag,
     }
     has_content = True
 
@@ -68,10 +77,11 @@ class GalleryPlot(Directive):
         card = nodes.container(
             classes=["cl-plot", *(["cl-plot-wide"] if "wide" in self.options else [])]
         )
+        image = f"_static/gallery/{image_name(name, raster='raster' in self.options)}"
         lines = [
-            f".. image:: _static/gallery/{name}.webp",
+            f".. image:: {image}",
             f"   :alt: {title}. {data}.",
-            f"   :target: _static/gallery/{name}.webp",
+            f"   :target: {image}",
             "   :loading: lazy",
             "",
             ".. rst-class:: cl-plot-title",
@@ -117,7 +127,18 @@ def run_code(code: str):
     return eval(compile(last, "<gallery>", "eval"), namespace)
 
 
+def raster_names() -> set[str]:
+    """Return the names of the plots with the ``:raster:`` option."""
+    pattern = re.compile(
+        r"^   \.\. gallery-plot:: (\S+)\n(?:      :.*\n)*?      :raster:\n", re.MULTILINE
+    )
+    return set(pattern.findall(GALLERY_PATH.read_text()))
+
+
 def save(plot, path: Path) -> None:
+    if path.suffix == ".svg":
+        path.write_text(plot.to_svg(), encoding="utf-8")
+        return
     from PIL import Image
 
     buffer = BytesIO()
@@ -131,9 +152,9 @@ def draw(names: list[str]) -> None:
     # every example loads its own data; read each file once
     for loader in ("bone_marrow", "pbmc3k", "pancreas", "pbmc_cite", "human_lymph_node"):
         setattr(cl.datasets, loader, functools.cache(getattr(cl.datasets, loader)))
-    manifest, code = read_manifest(), gallery_code()
+    manifest, code, raster = read_manifest(), gallery_code(), raster_names()
     for name in names or [name for name in code if manifest.get(name) != code_digest(code[name])]:
-        path = IMAGE_DIRECTORY / f"{name}.webp"
+        path = IMAGE_DIRECTORY / image_name(name, raster=name in raster)
         save(run_code(code[name]), path)
         manifest[name] = code_digest(code[name])
         print(f"{name}: {path.stat().st_size / 1024:.0f} KB", flush=True)

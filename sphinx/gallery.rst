@@ -78,6 +78,7 @@ Embeddings
    .. gallery-plot:: umap-brain
       :title: Two million cells
       :data: Human brain, 2,092,520 nuclei, read with cytoplex
+      :raster:
 
       import cellestial as cl
       import cytoplex as cp

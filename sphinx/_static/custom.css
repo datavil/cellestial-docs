@@ -842,6 +842,9 @@ html[data-theme="dark"] .bd-content .cl-show-card img { filter: none; border-rad
 .cl-why-link { margin-top: auto; font-size: 0.88rem; }
 /* no room for the plot beside the title, and no hovering on a phone */
 @media (max-width: 1250px) { .cl-hero-plot.container { display: none; } }
+/* keeps the title on one line beside the plot */
+@media (min-width: 1251px) and (max-width: 1380px) { .bd-article:has(.cl-hero-plot) h1 { font-size: 4.3rem; } }
+@media (max-width: 385px) { .bd-article:has(.cl-hero-plot) h1 { font-size: 2.5rem; } }
 @media (max-width: 960px) {
     .cl-show, .cl-why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

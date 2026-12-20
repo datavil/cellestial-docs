@@ -95,6 +95,7 @@ extensions = [
     "sphinx_copybutton",
     "sphinx_design",
     "api_thumbnails",  # sphinx/_ext: hover thumbnails on the API page
+    "gallery",  # sphinx/_ext: the cards of the gallery page
 ]
 
 
@@ -144,7 +145,7 @@ html_theme_options = {
     "navbar_center": ["navbar-nav"],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],
     "navbar_align": "left",
-    "header_links_before_dropdown": 2,
+    "header_links_before_dropdown": 3,
     "search_bar_text": "Search",
     "pygments_light_style": "xcode",
     "pygments_dark_style": "material",

@@ -24,6 +24,7 @@ The *grammar of graphics* for single-cell omics.
    AnnData, MuData and SpatialData in; ggplot-style plots with tooltips, zooming and panning out.</p>
    <div class="cl-actions">
      <a class="cl-btn cl-btn-primary" href="quickstart.html">Quickstart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     <a class="cl-btn" href="gallery.html">Gallery</a>
      <a class="cl-btn" href="API.html">API reference</a>
      <a class="cl-btn" href="migrating_from_scanpy.html">Migrating from Scanpy</a>
    </div>
@@ -829,6 +830,7 @@ Documentation
 
 
    API
+   gallery
    features
 
 .. toctree::

@@ -514,10 +514,11 @@ button.type-toggle:hover {
     padding: 1rem 1rem 0.6rem;
     border: 1px solid var(--cl-rule);
     border-radius: 18px;
-    background: var(--cl-card);
+    /* white in both themes, like the plot */
+    background: #ffffff;
 }
 .cl-hero-plot .jupyter_container { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
-.cl-hero-plot .cl-hero-note { margin: 0.5rem 0 0; font: 0.72rem var(--cl-mono); color: var(--cl-ink-soft); text-align: center; }
+.cl-hero-plot .cl-hero-note { margin: 0.5rem 0 0; font: 0.72rem var(--cl-mono); color: #5c5470; text-align: center; }
 
 .cl-eyebrow {
     margin: 2.2rem 0 0.9rem;
@@ -803,7 +804,7 @@ html[data-theme="dark"] .bd-content .cl-plot img { filter: none; }
 
 /* ── Home page sections ───────────────────────────────────────────────── */
 /* the first section starts below the hero plot */
-.bd-article:has(.cl-hero-plot) section#install { clear: both; }
+.bd-article:has(.cl-hero-plot) section#fast-at-any-size { clear: both; }
 .cl-show { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .cl-show-card,
 .cl-show-card:link,

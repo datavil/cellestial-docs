@@ -49,6 +49,19 @@ The *grammar of graphics* for single-cell omics.
      <li>Graphics by <a href="https://ggrust.datavil.org/"><b>ggrust</b></a></li>
    </ul>
 
+Fast at any size
+----------------
+
+.. raw:: html
+
+   <a class="cl-scale" href="performance.html#example-2-million-cells">
+     <span class="cl-scale-item"><b>2.1 million</b> cells</span>
+     <span class="cl-scale-item"><b>29 GB</b> file</span>
+     <span class="cl-scale-item"><b>1 second</b> per UMAP</span>
+     <span class="cl-scale-item"><b>&lt; 1 GB</b> of memory</span>
+     <span class="cl-scale-note">A human brain atlas colored by cell class on a laptop, read from a cytoplex store. A gene takes 2.6 seconds. See how <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+   </a>
+
 Install
 -------
 .. tab-set::
@@ -77,19 +90,6 @@ Install
 To plot ``SpatialData`` objects, install the ``spatial`` extra, e.g.
 ``pip install "cellestial[spatial]"``. AnnData inputs, spatial ones included,
 work without it.
-
-Fast at any size
-----------------
-
-.. raw:: html
-
-   <a class="cl-scale" href="performance.html#example-2-million-cells">
-     <span class="cl-scale-item"><b>2.1 million</b> cells</span>
-     <span class="cl-scale-item"><b>29 GB</b> file</span>
-     <span class="cl-scale-item"><b>1 second</b> per UMAP</span>
-     <span class="cl-scale-item"><b>&lt; 1 GB</b> of memory</span>
-     <span class="cl-scale-note">A human brain atlas colored by cell class on a laptop, read from a cytoplex store. A gene takes 2.6 seconds. See how <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-   </a>
 
 Showcase
 --------

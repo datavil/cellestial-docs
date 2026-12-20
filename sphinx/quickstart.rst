@@ -86,7 +86,7 @@ sample) or the name of a gene.
       key="cell_type_lvl1",
       axis_type="arrow",
       legend_ondata=True,
-   ) + scale_color_hue()
+   )
 
 .. jupyter-execute::
    :hide-code:
@@ -97,7 +97,7 @@ sample) or the name of a gene.
          key="cell_type_lvl1",
          axis_type="arrow",
          legend_ondata=True,
-      ) + scale_color_hue(),
+      ),
       "first-umap.svg",
    )
 
@@ -116,8 +116,9 @@ Two Cellestial-specific touches in the call above:
 Add ``outline=True`` to draw a scanpy-style border around the point cloud;
 ``outline_width`` and ``outline_color`` tune it.
 
-Everything after the ``+`` is plain ggrust. ``scale_color_hue()`` swaps in a
-ggplot-style hue palette.
+The size of the points follows the number of cells, and a group keeps its color in
+every embedding. To change the colors, add a ggrust scale with ``+``, such as
+``scale_color_hue()`` for a ggplot-style hue palette.
 
 
 Visualize Gene Expression
@@ -181,10 +182,8 @@ more groups, which is handy when calling out a population in a figure.
          data,
          key="cell_type_lvl1",
          axis_type="arrow",
-         size=1.5,
          legend_ondata=True,
       )
-      + scale_color_hue()
       + cl.cluster_outlines(groups=["Lymphocytes", "B Cells"])
    )
 
@@ -197,10 +196,8 @@ more groups, which is handy when calling out a population in a figure.
             data,
             key="cell_type_lvl1",
             axis_type="arrow",
-            size=1.5,
             legend_ondata=True,
          )
-         + scale_color_hue()
          + cl.cluster_outlines(groups=["Lymphocytes", "B Cells"])
       ),
       "cluster-outlines.svg",
@@ -309,7 +306,7 @@ heatmaps are usually clearer than overlaying everything on a UMAP.
       group_bars_labels=True,
       dendrogram=True,
       dendrogram_size=1,
-   ) + scale_fill_viridis()
+   )
 
 .. jupyter-execute::
    :hide-code:
@@ -335,7 +332,7 @@ heatmaps are usually clearer than overlaying everything on a UMAP.
          group_bars_labels=True,
          dendrogram=True,
          dendrogram_size=1,
-      ) + scale_fill_viridis(),
+      ),
       "marker-heatmap.svg",
    )
 
@@ -362,16 +359,13 @@ the ggrust toolbox composes the same way. A few common moves:
       data,
       key="cell_type_lvl1",
       axis_type="arrow",
-      size=1.5,
       legend_ondata=True,
-   ) + scale_color_hue()
+   )
 
    gene_plot = cl.umap(
       data,
       key="NEAT1",
       axis_type="arrow",
-      color_low="#f6f6f6",
-      color_high="#219B9D",
    )
    gggrid([cells_plot, gene_plot], ncol=2) + ggsize(1000, 400)
 
@@ -382,16 +376,13 @@ the ggrust toolbox composes the same way. A few common moves:
       data,
       key="cell_type_lvl1",
       axis_type="arrow",
-      size=1.5,
       legend_ondata=True,
-   ) + scale_color_hue()
+   )
 
    gene_plot = cl.umap(
       data,
       key="NEAT1",
       axis_type="arrow",
-      color_low="#f6f6f6",
-      color_high="#219B9D",
    )
 
    save_quickstart_mobile_svg(
@@ -444,7 +435,6 @@ RNA velocity stream on a UMAP:
          velocity_data,
          key="clusters_coarse",
          axis_type="arrow",
-         size=4,
          alpha=0.4,
          legend_ondata=True,
          ondata_color="black",
@@ -463,7 +453,6 @@ RNA velocity stream on a UMAP:
             velocity_data,
             key="clusters_coarse",
             axis_type="arrow",
-            size=4,
             alpha=0.4,
             legend_ondata=True,
             ondata_color="black",
@@ -476,6 +465,46 @@ RNA velocity stream on a UMAP:
 .. raw:: html
 
    <img class="mobile-plot" src="_static/mobile/quickstart/velocity-stream.svg" alt="RNA velocity stream example" loading="lazy" />
+
+
+Millions of Cells
+-----------------
+
+Data that does not fit in memory can stay on disk. Convert the file once with
+`cytoplex <https://github.com/datavil/cytoplex>`_, then pass the ``Atlas`` in place of
+the ``AnnData``. Each plot reads only the columns it needs. Spatial plots do not take an
+``Atlas`` yet.
+
+.. code-block:: python
+
+   import cytoplex as cp
+
+   cp.convert("atlas.h5ad", "atlas.cpx", layer="log1p")
+   atlas = cp.scan("atlas.cpx").with_default_layer("log1p")
+
+   cl.violin(atlas, key="LYZ")
+   cl.dotplot(atlas, markers=True, group_by="cell_type")
+
+An ``Atlas`` stores no marker genes, so ``group_by`` names the column to rank them by.
+The conversion leaves out embeddings, so attach the UMAP before plotting it:
+
+.. code-block:: python
+
+   import h5py
+
+   with h5py.File("atlas.h5ad") as file:
+       umap = file["obsm/X_umap"][:]
+   atlas = atlas.with_embedding("X_umap", umap)
+
+   cl.umap(atlas, key="cell_type")
+
+.. image:: _static/gallery/umap-brain.webp
+   :width: 600px
+   :class: dark-light
+   :alt: UMAP of 2,092,520 nuclei of the human brain, colored by cell class
+
+This UMAP of 2.1 million cells, from a 29 GB file, takes 1 second and less than 1 GB of
+memory. :doc:`performance` has the code and how it was measured.
 
 
 Saving Plots
@@ -499,4 +528,6 @@ Where To Next
 
 - :doc:`API` for the full function reference.
 - :doc:`features` for a deeper look at each plot family.
+- :doc:`gallery` for plots of nine datasets with their code.
+- :doc:`performance` for plots of millions of cells.
 - :doc:`philosophy` for the design principles behind the API.

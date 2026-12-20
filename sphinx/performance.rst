@@ -19,8 +19,11 @@ genes stay where they are.
 Example: 2 million cells
 ------------------------
 
+**2.1 million cells, a 29 GB file, drawn in 1 second by cell class and 2.6 seconds by gene,
+with under 1 GB of memory.**
+
 A `human brain atlas <https://datasets.cellxgene.cziscience.com/8d318e76-02b2-470a-9d02-05c02cbab38a.h5ad>`_
-with 2,092,520 nuclei and 17,266 genes, a file of 29 GB. With
+with 2,092,520 nuclei and 17,266 genes. With
 `cytoplex <https://github.com/datavil/cytoplex>`_ it never has to fit in memory: a plot
 reads only the columns it needs.
 

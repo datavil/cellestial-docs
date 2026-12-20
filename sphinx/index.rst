@@ -21,7 +21,7 @@ The *grammar of graphics* for single-cell omics.
 .. raw:: html
 
    <p class="cl-intro">Interactive, highly customizable plots for single-cell and spatial omics in Python.
-   AnnData, MuData and SpatialData in; ggplot-style plots with tooltips, zooming and panning out.</p>
+   AnnData, MuData, SpatialData and cytoplex Atlas in; ggplot-style plots with tooltips, zooming and panning out.</p>
    <div class="cl-actions">
      <a class="cl-btn cl-btn-primary" href="quickstart.html">Quickstart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
      <a class="cl-btn" href="gallery.html">Gallery</a>
@@ -35,6 +35,13 @@ The *grammar of graphics* for single-cell omics.
      <li>Powered by <a href="https://www.pola.rs/"><b>Polars</b></a></li>
      <li>Graphics by <a href="https://ggrust.datavil.org/"><b>ggrust</b></a></li>
    </ul>
+   <a class="cl-scale" href="performance.html#example-2-million-cells">
+     <span class="cl-scale-item"><b>2.1 million</b> cells</span>
+     <span class="cl-scale-item"><b>29 GB</b> file</span>
+     <span class="cl-scale-item"><b>1 second</b> per UMAP</span>
+     <span class="cl-scale-item"><b>&lt; 1 GB</b> of memory</span>
+     <span class="cl-scale-note">A human brain atlas colored by cell class on a laptop, read from a cytoplex store. A gene takes 2.6 seconds. See how <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+   </a>
 
 Installation
 --------------
@@ -194,15 +201,12 @@ Also, cellestial-specific layers, providing utilities, could be added to dimensi
 
    dims = gggrid(
     [
-        cl.umap(data, key="cell_type_lvl1", axis_type="arrow", size=1.5, legend_ondata=True)+scale_color_hue(),
+        cl.umap(data, key="cell_type_lvl1", axis_type="arrow", legend_ondata=True),
         cl.tsne(
             data,
             key="NEAT1",
             tooltips=["NEAT1","cell_type_lvl1"],
             axis_type="arrow",
-            size=2,
-            color_high="#219B9D",
-            color_low="#f6f6f6",
         ),
     ]
    ) + ggtb(size_zoomin=-1)
@@ -211,9 +215,8 @@ Also, cellestial-specific layers, providing utilities, could be added to dimensi
        data,
        key="cell_type_lvl1",
        axis_type="arrow",
-       size=1.5,
        legend_ondata=True,
-   ) + scale_color_hue() + cl.cluster_outlines(
+   ) + cl.cluster_outlines(
        groups=["Lymphocytes", "B Cells"],
    )
 
@@ -222,7 +225,6 @@ Also, cellestial-specific layers, providing utilities, could be added to dimensi
            data_velocity,
            key="clusters_coarse",
            axis_type="arrow",
-           size=4,
            alpha=0.4,
        )
        + cl.stream()
@@ -256,16 +258,12 @@ Also, cellestial-specific layers, providing utilities, could be added to dimensi
 
             dims = gggrid(
                 [
-                    cl.umap(data, key="cell_type_lvl1", axis_type="arrow", size=1.5, legend_ondata=True)
-                    + scale_color_hue(),
+                    cl.umap(data, key="cell_type_lvl1", axis_type="arrow", legend_ondata=True),
                     cl.tsne(
                         data,
                         key="NEAT1",
                         tooltips=["NEAT1", "cell_type_lvl1"],
                         axis_type="arrow",
-                        size=2,
-                        color_high="#219B9D",
-                        color_low="#f6f6f6",
                     ),
                 ]
             ) + ggtb(size_zoomin=-1)
@@ -293,8 +291,7 @@ Also, cellestial-specific layers, providing utilities, could be added to dimensi
             data_velocity = cl.datasets.pancreas()
 
             outlined = (
-                cl.umap(data, key="cell_type_lvl1", axis_type="arrow", size=1.5, legend_ondata=True)
-                + scale_color_hue()
+                cl.umap(data, key="cell_type_lvl1", axis_type="arrow", legend_ondata=True)
                 + cl.cluster_outlines(groups=["Lymphocytes", "B Cells"])
             )
             streamed = (
@@ -302,7 +299,6 @@ Also, cellestial-specific layers, providing utilities, could be added to dimensi
                      data_velocity,
                      key="clusters_coarse",
                      axis_type="arrow",
-                     size=4,
                      alpha=0.4,
                )
                + cl.stream()
@@ -343,7 +339,7 @@ Cellestial offers heatmap variants, with built-in dendrogram features.
       dendrogram_size=1,
       group_bars_labels=True,
       group_bars=True,
-   ) + scale_fill_viridis()
+   )
 
 
    mtrx = cl.matrixplot(
@@ -354,7 +350,7 @@ Cellestial offers heatmap variants, with built-in dendrogram features.
       group_lines_color="white",
       dendrogram=True,
       dendrogram_size=1,
-   ) + scale_fill_viridis(option="inferno",begin=0.1)
+   )
 
    stck = cl.stacked_violin(
       data,
@@ -412,20 +408,17 @@ Cellestial offers heatmap variants, with built-in dendrogram features.
                 "HLA-DRA",
                 "FCER1A",
             ]
-            htmp = (
-                cl.heatmap(
-                    data,
-                    group_by="cell_type_lvl1",
-                    keys=markers,
-                    geom="raster",
-                    group_lines_size=0.5,
-                    group_lines_color="white",
-                    dendrogram=True,
-                    dendrogram_size=1,
-                    group_bars_labels=True,
-                    group_bars=True,
-                )
-                + scale_fill_viridis()
+            htmp = cl.heatmap(
+                data,
+                group_by="cell_type_lvl1",
+                keys=markers,
+                geom="raster",
+                group_lines_size=0.5,
+                group_lines_color="white",
+                dendrogram=True,
+                dendrogram_size=1,
+                group_bars_labels=True,
+                group_bars=True,
             )
 
    .. tab-item:: matrixplot
@@ -475,7 +468,7 @@ Cellestial offers heatmap variants, with built-in dendrogram features.
                 group_lines_color="white",
                 dendrogram=True,
                 dendrogram_size=1,
-            ) + scale_fill_viridis(option="inferno", begin=0.1)
+            )
 
    .. tab-item:: stacked violin
       :sync: stacked_violin

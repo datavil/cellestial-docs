@@ -2,7 +2,8 @@ Migrating from Scanpy
 =====================
 
 Cellestial replaces ``scanpy.pl`` with ggrust-based plotting functions
-that return composable plot objects.
+that return composable plot objects. Data too large for memory can be plotted too,
+see :doc:`performance`.
 
 .. jupyter-execute::
    :hide-code:
@@ -170,7 +171,7 @@ UMAP by cluster
              data,
              key="leiden",
              legend_ondata=True,
-         ) + scale_color_hue()
+         )
 
       .. jupyter-execute::
          :hide-code:
@@ -180,7 +181,7 @@ UMAP by cluster
                  data,
                  key="leiden",
                  legend_ondata=True,
-             ) + scale_color_hue(),
+             ),
              "umap-by-cluster.svg",
          )
 

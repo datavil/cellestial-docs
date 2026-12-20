@@ -606,6 +606,33 @@ button.type-toggle:hover {
 .cl-meta a:hover { color: var(--cl-ink); }
 .cl-meta b { color: var(--cl-ink); font-weight: 500; }
 
+.cl-scale,
+.cl-scale:link,
+.cl-scale:visited {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    clear: both;
+    gap: 1rem;
+    margin: 2rem 0 0.5rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--cl-rule);
+    border-radius: 12px;
+    background: var(--cl-card);
+    color: var(--cl-ink-soft);
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+.cl-scale:hover { border-color: var(--cl-accent); color: var(--cl-ink-soft); }
+.cl-scale-item { font-size: 0.9rem; }
+.cl-scale-item b {
+    display: block;
+    color: var(--cl-ink);
+    font: 600 clamp(1.3rem, 2.4vw, 1.8rem)/1.2 var(--cl-display);
+    letter-spacing: -0.03em;
+}
+.cl-scale-note { grid-column: 1 / -1; font-size: 0.85rem; }
+@media (max-width: 600px) { .cl-scale, .cl-scale:link, .cl-scale:visited { grid-template-columns: repeat(2, 1fr); } }
+
 /* Inline SVG sketches (philosophy.svg, performance.svg; built by design/<page>/build.py) */
 html[data-theme="light"] .cl-sketch { --pr-o: #ef6505; --pr-b: #0161bd; --pr-k: #24133f; }
 html[data-theme="dark"] .cl-sketch { --pr-o: #ff772f; --pr-b: #047df1; --pr-k: #e6f7ff; }

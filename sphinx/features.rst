@@ -22,6 +22,16 @@ Below is an overview of key features with examples.
         (features_mobile_example_dir / filename).write_text(plot.to_svg(), encoding="utf-8")
         return plot
 
+Large Datasets
+--------------
+
+All plots except the spatial ones take a `cytoplex <https://github.com/datavil/cytoplex>`_ ``Atlas`` in place of an
+``AnnData``. They read only the columns they need, so the data never has to fit in memory.
+A UMAP of 2.1 million cells from a 29 GB file takes 1 second and less than 1 GB of memory.
+See :doc:`performance` for the code.
+
+Points size themselves by the number of cells, from a few hundred to millions.
+
 Tooltips
 --------
 
@@ -656,7 +666,6 @@ itself.
          velocity_data,
          key="clusters_coarse",
          axis_type="arrow",
-         size=4,
          alpha=0.4,
          legend_ondata=True,
          ondata_color="black",
@@ -670,7 +679,6 @@ itself.
          velocity_data,
          key="clusters_coarse",
          axis_type="arrow",
-         size=4,
          alpha=0.4,
          legend_ondata=True,
          ondata_color="black",

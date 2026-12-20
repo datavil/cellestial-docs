@@ -49,6 +49,35 @@ The *grammar of graphics* for single-cell omics.
      <li>Graphics by <a href="https://ggrust.datavil.org/"><b>ggrust</b></a></li>
    </ul>
 
+Install
+-------
+.. tab-set::
+
+   .. tab-item:: pip
+      :sync: pip
+
+      .. code-block:: bash
+
+         pip install cellestial
+
+   .. tab-item:: uv
+      :sync: uv
+
+      .. code-block:: bash
+
+         uv add cellestial
+
+   .. tab-item:: poetry
+      :sync: poetry
+
+      .. code-block:: bash
+
+         poetry add cellestial
+
+To plot ``SpatialData`` objects, install the ``spatial`` extra, e.g.
+``pip install "cellestial[spatial]"``. AnnData inputs, spatial ones included,
+work without it.
+
 Fast at any size
 ----------------
 
@@ -152,35 +181,6 @@ Pass a gene instead, and add to the plot with ``+``:
    from ggrust import *
 
    cl.umap(data, "LYZ", axis_type="arrow") + ggtitle("LYZ") + ggsize(500, 400)
-
-Install
--------
-.. tab-set::
-
-   .. tab-item:: pip
-      :sync: pip
-
-      .. code-block:: bash
-
-         pip install cellestial
-
-   .. tab-item:: uv
-      :sync: uv
-
-      .. code-block:: bash
-
-         uv add cellestial
-
-   .. tab-item:: poetry
-      :sync: poetry
-
-      .. code-block:: bash
-
-         poetry add cellestial
-
-To plot ``SpatialData`` objects, install the ``spatial`` extra, e.g.
-``pip install "cellestial[spatial]"``. AnnData inputs, spatial ones included,
-work without it.
 
 .. toctree::
    :hidden:

@@ -520,7 +520,7 @@ button.type-toggle:hover {
 .cl-hero-plot .cl-hero-note { margin: 0.5rem 0 0; font: 0.72rem var(--cl-mono); color: var(--cl-ink-soft); text-align: center; }
 
 .cl-eyebrow {
-    margin: 2.2rem 0 0.4rem;
+    margin: 2.2rem 0 0.9rem;
     font: 500 0.74rem var(--cl-mono);
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -532,6 +532,17 @@ button.type-toggle:hover {
     letter-spacing: -0.045em;
     margin: 0 0 1rem;
 }
+/* the logo, beside the title */
+.bd-article:has(.cl-hero-plot) h1::before {
+    content: "";
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    margin-right: 0.22em;
+    vertical-align: -0.28em;
+    background: url("cellestial-mark-light.svg") center / contain no-repeat;
+}
+html[data-theme="dark"] .bd-article:has(.cl-hero-plot) h1::before { background-image: url("cellestial-mark-dark.svg"); }
 .cl-lead {
     font-family: var(--cl-display);
     font-size: clamp(1.25rem, 2.2vw, 1.6rem);
@@ -792,7 +803,7 @@ html[data-theme="dark"] .bd-content .cl-plot img { filter: none; }
 
 /* ── Home page sections ───────────────────────────────────────────────── */
 /* the first section starts below the hero plot */
-.bd-article:has(.cl-hero-plot) section#fast-at-any-size { clear: both; }
+.bd-article:has(.cl-hero-plot) section#install { clear: both; }
 .cl-show { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .cl-show-card,
 .cl-show-card:link,
@@ -829,9 +840,9 @@ html[data-theme="dark"] .bd-content .cl-show-card img { filter: none; border-rad
 .cl-why-head :is(i, svg) { width: 1.25em; margin-right: 0.55rem; color: var(--cl-accent); }
 .cl-why-card p.cl-why-text { margin: 0.6rem 0 0.9rem; font-size: 0.92rem; line-height: 1.55; color: var(--cl-ink-soft); }
 .cl-why-link { margin-top: auto; font-size: 0.88rem; }
+/* no room for the plot beside the title, and no hovering on a phone */
+@media (max-width: 1250px) { .cl-hero-plot.container { display: none; } }
 @media (max-width: 960px) {
-    /* no room beside the text, and no hovering on a phone */
-    .cl-hero-plot.container { display: none; }
     .cl-show, .cl-why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) { .cl-why { grid-template-columns: minmax(0, 1fr); } }

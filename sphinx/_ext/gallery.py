@@ -81,7 +81,6 @@ class GalleryPlot(Directive):
         lines = [
             f".. image:: {image}",
             f"   :alt: {title}. {data}.",
-            f"   :target: {image}",
             "   :loading: lazy",
             "",
             ".. rst-class:: cl-plot-title",

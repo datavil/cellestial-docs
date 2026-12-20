@@ -756,8 +756,7 @@ figure.cl-figure figcaption p { margin: 0; }
 }
 .cl-plot-wide { grid-column: 1 / -1; }
 /* plots have a white background in both themes */
-.cl-plot > a.image-reference { display: block; background: #ffffff; border-radius: 8px; overflow: hidden; }
-.cl-plot img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+.cl-plot img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #ffffff; border-radius: 8px; }
 /* the theme dims images in dark mode, which changes the colors of a plot */
 html[data-theme="dark"] .bd-content .cl-plot img { filter: none; }
 .cl-plot-wide img { aspect-ratio: auto; height: auto; }

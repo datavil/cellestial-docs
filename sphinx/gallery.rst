@@ -7,7 +7,7 @@ Plots of nine datasets, each with the code that draws it.
 
 Most plots use the defaults, so they look the same in your notebook, where they also
 have tooltips and can be zoomed and panned. A few swap the default colors for the
-``npg`` palette by adding one scale. Click an image to enlarge it.
+``npg`` palette by adding one scale.
 
 
 Embeddings

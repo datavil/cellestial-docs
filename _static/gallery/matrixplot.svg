@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="429.58" height="367.86" viewBox="0 0 429.58 367.86" font-family="&#39;Liberation Sans&#39;, Arial, Helvetica, sans-serif">
+<!-- ggrust v1.3.0 -->
+<rect width="429.58" height="367.86" fill="#ffffff"/>
+<g class="tile">
+<clipPath id="gg489859bed512-clip0"><rect x="15.23" y="6" width="315" height="300"/></clipPath>
+<g class="panel" clip-path="url(#gg489859bed512-clip0)">
+<image preserveAspectRatio="none" x="30.23" y="6" width="300" height="300" style="image-rendering: optimizeSpeed; image-rendering: pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAABcklEQVR4nD2QzStscRzGP79xhjk5MUbTpO6ke+vmbnTv7t7ujInCEjV7LGywkOzYKBsLG3+AouQlItlJyUsakZLCwsvkpcHQhDPmHHPO+RnCd/N9Fs/T86KMzeryImnxK+gmWn6EPjGK1tKGUV7J0Ogjxoukv8OL+N11Lfm4xZ3oJ6Tl/xzfi/LYvbOY6ixFnIdCX8TeugX+/sgndmLiVV1YNsRus0QrPAhnflyK4hJQVfa0MAG/Cz0t2d43WTsw+RlQaG7UUNJbW2iRCJR9Y3jmkd176ytGOPefRlaoHUgi4ueW1NMOiVubYJmCt1gQcKcYmHSzGjfpayiipvIZl1sBf2kengLB0maG5L3DTbaE/USWCp9CdcgDmRzxKmFzHM+ysWdgO5LUg4Nh5sSFLlIZh8uqMGtnfoRcX5IYGVY89XTPPtAT0SjIF0zHnlFzbm+TDC43ofCvmsNT8L1A6x8VISCZsjnR7fdSk+0+Ci+CvAI1i5F3+JWPtAAAAABJRU5ErkJggg=="/>
+<path d="M30.23 276L330.23 276" fill="none" stroke="#ffffff" stroke-width="1.32"/>
+<path d="M30.23 246L330.23 246" fill="none" stroke="#ffffff" stroke-width="1.32"/>
+<path d="M30.23 216L330.23 216" fill="none" stroke="#ffffff" stroke-width="1.32"/>
+<path d="M30.23 186L330.23 186" fill="none" stroke="#ffffff" stroke-width="1.32"/>
+<path d="M30.23 156L330.23 156" fill="none" stroke="#ffffff" stroke-width="1.32"/>
+<path d="M30.23 126L330.23 126" fill="none" stroke="#ffffff" stroke-width="1.32"/>
+<path d="M30.23 96L330.23 96" fill="none" stroke="#ffffff" stroke-width="1.32"/>
+<path d="M30.23 66L330.23 66" fill="none" stroke="#ffffff" stroke-width="1.32"/>
+<path d="M30.23 36L330.23 36" fill="none" stroke="#ffffff" stroke-width="1.32"/>
+</g>
+<g class="axis-x">
+<path d="M15.23 306L330.23 306" fill="none" stroke="#474747" stroke-width="1"/>
+<path d="M45.23 306L45.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="45.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 45.23 312)">MS4A1</text>
+<path d="M75.23 306L75.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="75.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 75.23 312)">CD19</text>
+<path d="M105.23 306L105.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="105.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 105.23 312)">CXCR5</text>
+<path d="M135.23 306L135.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="135.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 135.23 312)">CD3D</text>
+<path d="M165.23 306L165.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="165.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 165.23 312)">CCR7</text>
+<path d="M195.23 306L195.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="195.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 195.23 312)">IL7R</text>
+<path d="M225.23 306L225.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="225.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 225.23 312)">MKI67</text>
+<path d="M255.23 306L255.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="255.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 255.23 312)">BCL6</text>
+<path d="M285.23 306L285.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="285.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 285.23 312)">MZB1</text>
+<path d="M315.23 306L315.23 310" fill="none" stroke="#474747" stroke-width="1"/>
+<text x="315.23" y="316.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end" transform="rotate(-90 315.23 312)">COL1A1</text>
+</g>
+<g class="axis-y">
+<path d="M15.23 291L15.23 291" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="295.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">6</text>
+<path d="M15.23 261L15.23 261" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="265.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">7</text>
+<path d="M15.23 231L15.23 231" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="235.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">0</text>
+<path d="M15.23 201L15.23 201" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="205.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">5</text>
+<path d="M15.23 171L15.23 171" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="175.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">9</text>
+<path d="M15.23 141L15.23 141" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="145.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">8</text>
+<path d="M15.23 111L15.23 111" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="115.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">1</text>
+<path d="M15.23 81L15.23 81" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="85.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">4</text>
+<path d="M15.23 51L15.23 51" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="55.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">2</text>
+<path d="M15.23 21L15.23 21" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="13.23" y="25.51" font-size="13" xml:space="preserve" fill="#1f1f1f" text-anchor="end">3</text>
+</g>
+<clipPath id="gg489859bed512-clip1"><rect x="331.13" y="6" width="42.2" height="300"/></clipPath>
+<g class="dendrogram-y" clip-path="url(#gg489859bed512-clip1)">
+<path d="M332.23 111L337.25 111L337.25 81L332.23 81" fill="none" stroke="#000000" stroke-width="1.1"/>
+<path d="M332.23 201L343.33 201L343.33 171L332.23 171" fill="none" stroke="#000000" stroke-width="1.1"/>
+<path d="M332.23 291L346.2 291L346.2 261L332.23 261" fill="none" stroke="#000000" stroke-width="1.1"/>
+<path d="M332.23 141L346.99 141L346.99 96L337.25 96" fill="none" stroke="#000000" stroke-width="1.1"/>
+<path d="M332.23 51L347.62 51L347.62 21L332.23 21" fill="none" stroke="#000000" stroke-width="1.1"/>
+<path d="M332.23 231L348.87 231L348.87 186L343.33 186" fill="none" stroke="#000000" stroke-width="1.1"/>
+<path d="M346.2 276L362.1 276L362.1 208.5L348.87 208.5" fill="none" stroke="#000000" stroke-width="1.1"/>
+<path d="M346.99 118.5L365.26 118.5L365.26 36L347.62 36" fill="none" stroke="#000000" stroke-width="1.1"/>
+<path d="M362.1 242.25L372.23 242.25L372.23 77.25L365.26 77.25" fill="none" stroke="#000000" stroke-width="1.1"/>
+</g>
+</g>
+<g class="titles">
+</g>
+<g class="legend">
+<g fill="#ffffff" stroke="none">
+<rect x="375.23" y="80.93" width="51.35" height="150.14"/>
+</g>
+<text x="380.23" y="99.51" font-size="15" xml:space="preserve" fill="#1f1f1f">value</text>
+<g stroke="none">
+<rect x="380" y="111" width="23" height="13.1" fill="#e64844"/>
+<rect x="380" y="118.55" width="23" height="11.1" fill="#ec5f56"/>
+<rect x="380" y="124.1" width="23" height="11.1" fill="#f27468"/>
+<rect x="380" y="129.65" width="23" height="11.1" fill="#f7877b"/>
+<rect x="380" y="135.2" width="23" height="11.1" fill="#fb9a8e"/>
+<rect x="380" y="140.75" width="23" height="11.1" fill="#feada2"/>
+<rect x="380" y="146.3" width="23" height="11.1" fill="#ffbfb6"/>
+<rect x="380" y="151.85" width="23" height="11.1" fill="#ffd1ca"/>
+<rect x="380" y="157.4" width="23" height="11.1" fill="#ffe4df"/>
+<rect x="380" y="162.95" width="23" height="11.1" fill="#fff6f4"/>
+<rect x="380" y="168.5" width="23" height="11.1" fill="#f7f7fe"/>
+<rect x="380" y="174.05" width="23" height="11.1" fill="#e7e8fc"/>
+<rect x="380" y="179.6" width="23" height="11.1" fill="#d6d9fa"/>
+<rect x="380" y="185.15" width="23" height="11.1" fill="#c5caf8"/>
+<rect x="380" y="190.7" width="23" height="11.1" fill="#b4bbf6"/>
+<rect x="380" y="196.25" width="23" height="11.1" fill="#a2acf4"/>
+<rect x="380" y="201.8" width="23" height="11.1" fill="#8e9ef1"/>
+<rect x="380" y="207.35" width="23" height="11.1" fill="#7990ef"/>
+<rect x="380" y="212.9" width="23" height="13.1" fill="#6283ec"/>
+<rect x="380" y="218.45" width="23" height="7.55" fill="#4475e9"/>
+</g>
+<path d="M403 224L399 224" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M380 224L384 224" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M403 201.8L399 201.8" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M380 201.8L384 201.8" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M403 179.6L399 179.6" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M380 179.6L384 179.6" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M403 157.4L399 157.4" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M380 157.4L384 157.4" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M403 135.2L399 135.2" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M380 135.2L384 135.2" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M403 113L399 113" fill="none" stroke="#ffffff" stroke-width="1"/>
+<path d="M380 113L384 113" fill="none" stroke="#ffffff" stroke-width="1"/>
+<text x="406.06" y="227.81" font-size="11" xml:space="preserve" fill="#1f1f1f">0</text>
+<text x="406.06" y="205.61" font-size="11" xml:space="preserve" fill="#1f1f1f">0.2</text>
+<text x="406.06" y="183.41" font-size="11" xml:space="preserve" fill="#1f1f1f">0.4</text>
+<text x="406.06" y="161.21" font-size="11" xml:space="preserve" fill="#1f1f1f">0.6</text>
+<text x="406.06" y="139.01" font-size="11" xml:space="preserve" fill="#1f1f1f">0.8</text>
+<text x="406.06" y="116.81" font-size="11" xml:space="preserve" fill="#1f1f1f">1</text>
+</g>
+</svg>

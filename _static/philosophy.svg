@@ -1,0 +1,356 @@
+<svg class="cl-sketch cl-sketch-wide" viewBox="0 0 944 624" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cellestial design principles: modularity, predictability, explicitness, simplicity">
+<rect x="20" y="20" width="440" height="280" rx="14" class="pr-card"/>
+<text x="44.0" y="56.0" class="pr-num" text-anchor="start">01</text>
+<text x="44" y="84" class="pr-title">Modularity<tspan class="pr-soft"> over abstraction</tspan></text>
+<rect x="44" y="116" width="186.8" height="26" rx="7" class="pr-chip"/>
+<text x="54.0" y="133.5" class="pr-code" text-anchor="start">cl.umap(data, "leiden")</text>
+<rect x="44" y="152" width="150.0" height="26" rx="7" class="pr-chip"/>
+<text x="54.0" y="169.5" class="pr-plus" text-anchor="start">+</text>
+<text x="68.0" y="169.5" class="pr-code" text-anchor="start">ggsize(800, 600)</text>
+<rect x="44" y="188" width="142.8" height="26" rx="7" class="pr-chip"/>
+<text x="54.0" y="205.5" class="pr-plus" text-anchor="start">+</text>
+<text x="68.0" y="205.5" class="pr-code" text-anchor="start">theme_minimal()</text>
+<line x1="258" y1="170" x2="304" y2="170" class="pr-arrow"/>
+<path d="M303,166 L310,170 L303,174" class="pr-arrow"/>
+<rect x="320" y="116" width="116" height="116" rx="6" class="pr-plot"/>
+<circle cx="354.6" cy="162.2" r="2.58" class="pr-o"/>
+<circle cx="368.1" cy="162.5" r="2.13" class="pr-o"/>
+<circle cx="368.1" cy="161.5" r="1.62" class="pr-o"/>
+<circle cx="353.7" cy="159.1" r="1.70" class="pr-o"/>
+<circle cx="340.7" cy="165.2" r="1.75" class="pr-o"/>
+<circle cx="359.4" cy="169.8" r="3.04" class="pr-o"/>
+<circle cx="348.3" cy="153.7" r="3.08" class="pr-o"/>
+<circle cx="375.8" cy="162.7" r="2.01" class="pr-o"/>
+<circle cx="360.2" cy="161.2" r="2.04" class="pr-o"/>
+<circle cx="359.6" cy="152.7" r="2.47" class="pr-o"/>
+<circle cx="351.0" cy="151.3" r="2.41" class="pr-o"/>
+<circle cx="360.3" cy="158.9" r="1.88" class="pr-o"/>
+<circle cx="352.7" cy="149.4" r="2.05" class="pr-o"/>
+<circle cx="347.8" cy="152.9" r="2.03" class="pr-o"/>
+<circle cx="403.1" cy="151.8" r="1.94" class="pr-b"/>
+<circle cx="388.1" cy="159.9" r="2.93" class="pr-b"/>
+<circle cx="397.8" cy="157.6" r="3.09" class="pr-b"/>
+<circle cx="406.4" cy="170.8" r="2.74" class="pr-b"/>
+<circle cx="405.5" cy="172.9" r="1.62" class="pr-b"/>
+<circle cx="390.6" cy="151.8" r="2.45" class="pr-b"/>
+<circle cx="404.9" cy="159.4" r="2.64" class="pr-b"/>
+<circle cx="388.1" cy="158.3" r="2.27" class="pr-b"/>
+<circle cx="411.6" cy="147.0" r="2.30" class="pr-b"/>
+<circle cx="397.1" cy="162.1" r="2.65" class="pr-b"/>
+<circle cx="380.1" cy="142.8" r="2.84" class="pr-b"/>
+<circle cx="396.8" cy="173.1" r="2.60" class="pr-b"/>
+<circle cx="409.7" cy="166.1" r="1.82" class="pr-b"/>
+<circle cx="401.4" cy="166.8" r="2.76" class="pr-b"/>
+<circle cx="377.3" cy="204.3" r="2.17" class="pr-k"/>
+<circle cx="375.0" cy="196.9" r="2.26" class="pr-k"/>
+<circle cx="352.7" cy="194.0" r="2.84" class="pr-k"/>
+<circle cx="377.4" cy="194.2" r="2.21" class="pr-k"/>
+<circle cx="359.3" cy="213.5" r="3.05" class="pr-k"/>
+<circle cx="375.8" cy="203.9" r="1.92" class="pr-k"/>
+<circle cx="373.4" cy="209.5" r="2.48" class="pr-k"/>
+<circle cx="372.1" cy="200.3" r="2.21" class="pr-k"/>
+<circle cx="363.5" cy="207.8" r="3.05" class="pr-k"/>
+<circle cx="367.9" cy="189.8" r="2.52" class="pr-k"/>
+<circle cx="370.7" cy="196.9" r="2.96" class="pr-k"/>
+<circle cx="376.0" cy="182.1" r="2.80" class="pr-k"/>
+<circle cx="364.4" cy="205.0" r="1.72" class="pr-k"/>
+<circle cx="369.9" cy="197.2" r="1.67" class="pr-k"/>
+<text x="44.0" y="258.0" class="pr-code pr-faint" text-anchor="start">umap(..., width=800, height=600)</text>
+<line x1="42" y1="254" x2="278.0" y2="254" class="pr-strike"/>
+<rect x="484" y="20" width="440" height="280" rx="14" class="pr-card"/>
+<text x="508.0" y="56.0" class="pr-num" text-anchor="start">02</text>
+<text x="508" y="84" class="pr-title">Predictability<tspan class="pr-soft"> over flexibility</tspan></text>
+<rect x="508" y="124" width="186.8" height="26" rx="7" class="pr-chip"/>
+<text x="518.0" y="141.5" class="pr-code" text-anchor="start">cl.umap(data, "leiden")</text>
+<line x1="704.75" y1="137" x2="732.75" y2="137" class="pr-arrow"/>
+<path d="M731.75,133 L738.75,137 L731.75,141" class="pr-arrow"/>
+<rect x="746.75" y="115" width="44" height="44" rx="6" class="pr-plot"/>
+<circle cx="761.4" cy="132.7" r="1.29" class="pr-o"/>
+<circle cx="760.9" cy="130.9" r="1.11" class="pr-o"/>
+<circle cx="763.7" cy="132.7" r="0.98" class="pr-o"/>
+<circle cx="764.5" cy="127.6" r="1.10" class="pr-o"/>
+<circle cx="760.8" cy="133.9" r="1.31" class="pr-o"/>
+<circle cx="766.0" cy="135.3" r="1.91" class="pr-o"/>
+<circle cx="772.5" cy="134.3" r="1.04" class="pr-b"/>
+<circle cx="779.4" cy="135.3" r="1.21" class="pr-b"/>
+<circle cx="777.7" cy="131.8" r="0.98" class="pr-b"/>
+<circle cx="781.0" cy="132.3" r="1.10" class="pr-b"/>
+<circle cx="775.8" cy="133.3" r="1.47" class="pr-b"/>
+<circle cx="784.1" cy="132.6" r="1.63" class="pr-b"/>
+<circle cx="766.3" cy="149.8" r="1.12" class="pr-k"/>
+<circle cx="767.2" cy="142.6" r="1.71" class="pr-k"/>
+<circle cx="765.3" cy="148.7" r="1.74" class="pr-k"/>
+<circle cx="773.8" cy="146.1" r="1.73" class="pr-k"/>
+<circle cx="769.1" cy="141.8" r="1.18" class="pr-k"/>
+<circle cx="763.1" cy="146.3" r="0.99" class="pr-k"/>
+<text x="746.8" y="176.0" class="pr-type" text-anchor="start">PlotSpec</text>
+<rect x="508" y="206" width="165.0" height="26" rx="7" class="pr-chip"/>
+<text x="518.0" y="223.5" class="pr-code" text-anchor="start">cl.umaps(data, keys)</text>
+<line x1="683.0" y1="219" x2="711.0" y2="219" class="pr-arrow"/>
+<path d="M710.0,215 L717.0,219 L710.0,223" class="pr-arrow"/>
+<rect x="725.0" y="197" width="21" height="21" rx="6" class="pr-plot"/>
+<circle cx="733.1" cy="204.8" r="0.83" class="pr-o"/>
+<circle cx="730.1" cy="200.9" r="0.96" class="pr-o"/>
+<circle cx="736.6" cy="202.8" r="1.29" class="pr-o"/>
+<circle cx="738.4" cy="206.7" r="0.81" class="pr-b"/>
+<circle cx="739.7" cy="206.8" r="1.07" class="pr-b"/>
+<circle cx="742.1" cy="204.1" r="0.98" class="pr-b"/>
+<circle cx="732.6" cy="209.8" r="0.72" class="pr-k"/>
+<circle cx="732.4" cy="209.2" r="1.18" class="pr-k"/>
+<circle cx="734.5" cy="210.3" r="0.78" class="pr-k"/>
+<rect x="725.0" y="221" width="21" height="21" rx="6" class="pr-plot"/>
+<circle cx="732.1" cy="227.2" r="1.19" class="pr-o"/>
+<circle cx="733.5" cy="228.3" r="0.92" class="pr-o"/>
+<circle cx="734.4" cy="227.7" r="0.77" class="pr-o"/>
+<circle cx="740.0" cy="230.5" r="1.26" class="pr-b"/>
+<circle cx="739.6" cy="229.0" r="1.21" class="pr-b"/>
+<circle cx="741.9" cy="229.5" r="0.89" class="pr-b"/>
+<circle cx="733.5" cy="235.9" r="0.67" class="pr-k"/>
+<circle cx="737.0" cy="235.7" r="1.01" class="pr-k"/>
+<circle cx="736.2" cy="235.4" r="1.24" class="pr-k"/>
+<rect x="749.0" y="197" width="21" height="21" rx="6" class="pr-plot"/>
+<circle cx="756.3" cy="203.6" r="0.83" class="pr-o"/>
+<circle cx="755.4" cy="205.7" r="1.05" class="pr-o"/>
+<circle cx="755.6" cy="206.2" r="0.75" class="pr-o"/>
+<circle cx="764.7" cy="205.0" r="0.96" class="pr-b"/>
+<circle cx="759.9" cy="204.1" r="0.94" class="pr-b"/>
+<circle cx="765.1" cy="204.9" r="1.01" class="pr-b"/>
+<circle cx="758.1" cy="212.1" r="0.95" class="pr-k"/>
+<circle cx="758.5" cy="212.2" r="1.19" class="pr-k"/>
+<circle cx="759.4" cy="213.7" r="1.14" class="pr-k"/>
+<rect x="749.0" y="221" width="21" height="21" rx="6" class="pr-plot"/>
+<circle cx="754.2" cy="228.1" r="1.00" class="pr-o"/>
+<circle cx="752.8" cy="227.6" r="0.73" class="pr-o"/>
+<circle cx="754.5" cy="228.1" r="0.84" class="pr-o"/>
+<circle cx="763.6" cy="228.0" r="1.03" class="pr-b"/>
+<circle cx="763.5" cy="226.4" r="0.95" class="pr-b"/>
+<circle cx="761.7" cy="228.6" r="1.00" class="pr-b"/>
+<circle cx="757.8" cy="234.5" r="1.01" class="pr-k"/>
+<circle cx="754.2" cy="236.6" r="1.12" class="pr-k"/>
+<circle cx="761.5" cy="233.5" r="0.83" class="pr-k"/>
+<text x="725.0" y="261.0" class="pr-type" text-anchor="start">SupPlotsSpec</text>
+<text x="900.0" y="56.0" class="pr-note" text-anchor="end">one function, one return type</text>
+<rect x="20" y="324" width="440" height="280" rx="14" class="pr-card"/>
+<text x="44.0" y="360.0" class="pr-num" text-anchor="start">03</text>
+<text x="44" y="388" class="pr-title">Explicitness<tspan class="pr-soft"> over implicitness</tspan></text>
+<text x="44.0" y="439.5" class="pr-code pr-faint" text-anchor="start">vln()</text>
+<line x1="42" y1="435.5" x2="82.2" y2="435.5" class="pr-strike"/>
+<line x1="170" y1="435" x2="202" y2="435" class="pr-arrow"/>
+<path d="M201,431 L208,435 L201,439" class="pr-arrow"/>
+<rect x="216" y="422" width="78.0" height="26" rx="7" class="pr-chip"/>
+<text x="226.0" y="439.5" class="pr-code" text-anchor="start">violin()</text>
+<text x="44.0" y="491.5" class="pr-code pr-faint" text-anchor="start">inc_dims=</text>
+<line x1="42" y1="487.5" x2="111.2" y2="487.5" class="pr-strike"/>
+<line x1="170" y1="487" x2="202" y2="487" class="pr-arrow"/>
+<path d="M201,483 L208,487 L201,491" class="pr-arrow"/>
+<rect x="216" y="474" width="157.8" height="26" rx="7" class="pr-chip"/>
+<text x="226.0" y="491.5" class="pr-code" text-anchor="start">include_dimensions=</text>
+<text x="44.0" y="543.5" class="pr-code pr-faint" text-anchor="start">hi_exp_genes()</text>
+<line x1="42" y1="539.5" x2="147.5" y2="539.5" class="pr-strike"/>
+<line x1="170" y1="539" x2="202" y2="539" class="pr-arrow"/>
+<path d="M201,535 L208,539 L201,543" class="pr-arrow"/>
+<rect x="216" y="526" width="201.2" height="26" rx="7" class="pr-chip"/>
+<text x="226.0" y="543.5" class="pr-code" text-anchor="start">highest_expressed_genes()</text>
+<rect x="484" y="324" width="440" height="280" rx="14" class="pr-card"/>
+<text x="508.0" y="360.0" class="pr-num" text-anchor="start">04</text>
+<text x="508" y="388" class="pr-title">Simplicity<tspan class="pr-soft"> &amp; expressiveness</tspan></text>
+<text x="508.0" y="432.0" class="pr-code pr-faint" text-anchor="start">cl.plotting.plot_umap()</text>
+<line x1="506" y1="428" x2="676.8" y2="428" class="pr-strike"/>
+<text x="508.0" y="474.0" class="pr-ns" text-anchor="start">cl.</text>
+<rect x="542" y="456" width="49.0" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="552.0" y="473.5" class="pr-code" text-anchor="start">umap</text>
+<rect x="599.0" y="456" width="41.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="609.0" y="473.5" class="pr-code" text-anchor="start">pca</text>
+<rect x="648.75" y="456" width="49.0" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="658.8" y="473.5" class="pr-code" text-anchor="start">tsne</text>
+<rect x="705.75" y="456" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="715.8" y="473.5" class="pr-code" text-anchor="start">spatial</text>
+<rect x="784.5" y="456" width="63.5" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="794.5" y="473.5" class="pr-code" text-anchor="start">violin</text>
+<rect x="542" y="492" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="552.0" y="509.5" class="pr-code" text-anchor="start">boxplot</text>
+<rect x="620.75" y="492" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="630.8" y="509.5" class="pr-code" text-anchor="start">dotplot</text>
+<rect x="699.5" y="492" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="709.5" y="509.5" class="pr-code" text-anchor="start">heatmap</text>
+<rect x="778.25" y="492" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="788.2" y="509.5" class="pr-code" text-anchor="start">volcano</text>
+</svg>
+<svg class="cl-sketch cl-sketch-narrow" viewBox="0 0 480 1232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cellestial design principles: modularity, predictability, explicitness, simplicity">
+<rect x="20" y="20" width="440" height="280" rx="14" class="pr-card"/>
+<text x="44.0" y="56.0" class="pr-num" text-anchor="start">01</text>
+<text x="44" y="84" class="pr-title">Modularity<tspan class="pr-soft"> over abstraction</tspan></text>
+<rect x="44" y="116" width="186.8" height="26" rx="7" class="pr-chip"/>
+<text x="54.0" y="133.5" class="pr-code" text-anchor="start">cl.umap(data, "leiden")</text>
+<rect x="44" y="152" width="150.0" height="26" rx="7" class="pr-chip"/>
+<text x="54.0" y="169.5" class="pr-plus" text-anchor="start">+</text>
+<text x="68.0" y="169.5" class="pr-code" text-anchor="start">ggsize(800, 600)</text>
+<rect x="44" y="188" width="142.8" height="26" rx="7" class="pr-chip"/>
+<text x="54.0" y="205.5" class="pr-plus" text-anchor="start">+</text>
+<text x="68.0" y="205.5" class="pr-code" text-anchor="start">theme_minimal()</text>
+<line x1="258" y1="170" x2="304" y2="170" class="pr-arrow"/>
+<path d="M303,166 L310,170 L303,174" class="pr-arrow"/>
+<rect x="320" y="116" width="116" height="116" rx="6" class="pr-plot"/>
+<circle cx="335.1" cy="150.1" r="2.87" class="pr-o"/>
+<circle cx="360.4" cy="161.1" r="2.25" class="pr-o"/>
+<circle cx="363.7" cy="160.6" r="1.67" class="pr-o"/>
+<circle cx="348.8" cy="144.4" r="2.96" class="pr-o"/>
+<circle cx="366.0" cy="169.2" r="2.59" class="pr-o"/>
+<circle cx="369.8" cy="171.9" r="3.07" class="pr-o"/>
+<circle cx="361.7" cy="178.8" r="2.18" class="pr-o"/>
+<circle cx="327.3" cy="159.9" r="2.86" class="pr-o"/>
+<circle cx="362.7" cy="165.6" r="2.36" class="pr-o"/>
+<circle cx="353.7" cy="162.6" r="2.06" class="pr-o"/>
+<circle cx="356.8" cy="156.1" r="2.42" class="pr-o"/>
+<circle cx="355.4" cy="158.4" r="2.08" class="pr-o"/>
+<circle cx="348.7" cy="150.4" r="1.66" class="pr-o"/>
+<circle cx="374.4" cy="156.3" r="3.08" class="pr-o"/>
+<circle cx="405.0" cy="168.9" r="1.62" class="pr-b"/>
+<circle cx="400.3" cy="157.9" r="1.76" class="pr-b"/>
+<circle cx="379.7" cy="173.7" r="2.84" class="pr-b"/>
+<circle cx="398.6" cy="169.7" r="2.99" class="pr-b"/>
+<circle cx="385.1" cy="158.9" r="1.70" class="pr-b"/>
+<circle cx="413.0" cy="169.4" r="2.22" class="pr-b"/>
+<circle cx="419.8" cy="173.7" r="2.55" class="pr-b"/>
+<circle cx="400.2" cy="161.3" r="2.90" class="pr-b"/>
+<circle cx="416.8" cy="171.8" r="2.27" class="pr-b"/>
+<circle cx="392.2" cy="174.1" r="3.01" class="pr-b"/>
+<circle cx="398.3" cy="169.3" r="2.38" class="pr-b"/>
+<circle cx="399.2" cy="168.9" r="1.81" class="pr-b"/>
+<circle cx="405.2" cy="166.5" r="2.05" class="pr-b"/>
+<circle cx="393.2" cy="178.5" r="2.01" class="pr-b"/>
+<circle cx="366.0" cy="199.5" r="2.10" class="pr-k"/>
+<circle cx="379.6" cy="200.3" r="1.58" class="pr-k"/>
+<circle cx="370.9" cy="188.6" r="1.86" class="pr-k"/>
+<circle cx="349.5" cy="202.7" r="1.73" class="pr-k"/>
+<circle cx="376.6" cy="191.1" r="2.33" class="pr-k"/>
+<circle cx="377.2" cy="192.0" r="2.35" class="pr-k"/>
+<circle cx="361.5" cy="176.7" r="2.09" class="pr-k"/>
+<circle cx="379.8" cy="187.7" r="2.55" class="pr-k"/>
+<circle cx="364.7" cy="204.1" r="1.64" class="pr-k"/>
+<circle cx="374.8" cy="201.9" r="2.72" class="pr-k"/>
+<circle cx="372.0" cy="204.7" r="1.69" class="pr-k"/>
+<circle cx="383.0" cy="184.7" r="2.61" class="pr-k"/>
+<circle cx="370.7" cy="205.9" r="2.02" class="pr-k"/>
+<circle cx="366.6" cy="200.8" r="2.26" class="pr-k"/>
+<text x="44.0" y="258.0" class="pr-code pr-faint" text-anchor="start">umap(..., width=800, height=600)</text>
+<line x1="42" y1="254" x2="278.0" y2="254" class="pr-strike"/>
+<rect x="20" y="324" width="440" height="280" rx="14" class="pr-card"/>
+<text x="44.0" y="360.0" class="pr-num" text-anchor="start">02</text>
+<text x="44" y="388" class="pr-title">Predictability<tspan class="pr-soft"> over flexibility</tspan></text>
+<rect x="44" y="428" width="186.8" height="26" rx="7" class="pr-chip"/>
+<text x="54.0" y="445.5" class="pr-code" text-anchor="start">cl.umap(data, "leiden")</text>
+<line x1="240.75" y1="441" x2="268.75" y2="441" class="pr-arrow"/>
+<path d="M267.75,437 L274.75,441 L267.75,445" class="pr-arrow"/>
+<rect x="282.75" y="419" width="44" height="44" rx="6" class="pr-plot"/>
+<circle cx="296.0" cy="443.2" r="1.89" class="pr-o"/>
+<circle cx="294.2" cy="434.1" r="1.89" class="pr-o"/>
+<circle cx="295.5" cy="437.7" r="0.96" class="pr-o"/>
+<circle cx="293.7" cy="437.4" r="1.44" class="pr-o"/>
+<circle cx="298.2" cy="438.6" r="0.96" class="pr-o"/>
+<circle cx="296.7" cy="436.3" r="1.34" class="pr-o"/>
+<circle cx="313.4" cy="437.7" r="1.25" class="pr-b"/>
+<circle cx="313.2" cy="441.8" r="1.47" class="pr-b"/>
+<circle cx="312.7" cy="432.6" r="1.65" class="pr-b"/>
+<circle cx="315.4" cy="435.2" r="1.27" class="pr-b"/>
+<circle cx="314.8" cy="437.3" r="1.66" class="pr-b"/>
+<circle cx="312.0" cy="436.7" r="1.76" class="pr-b"/>
+<circle cx="306.6" cy="447.8" r="1.66" class="pr-k"/>
+<circle cx="303.3" cy="449.0" r="1.46" class="pr-k"/>
+<circle cx="295.5" cy="450.5" r="1.73" class="pr-k"/>
+<circle cx="304.8" cy="446.8" r="1.82" class="pr-k"/>
+<circle cx="300.2" cy="446.1" r="1.18" class="pr-k"/>
+<circle cx="304.5" cy="451.0" r="1.31" class="pr-k"/>
+<text x="282.8" y="480.0" class="pr-type" text-anchor="start">PlotSpec</text>
+<rect x="44" y="510" width="165.0" height="26" rx="7" class="pr-chip"/>
+<text x="54.0" y="527.5" class="pr-code" text-anchor="start">cl.umaps(data, keys)</text>
+<line x1="219.0" y1="523" x2="247.0" y2="523" class="pr-arrow"/>
+<path d="M246.0,519 L253.0,523 L246.0,527" class="pr-arrow"/>
+<rect x="261.0" y="501" width="21" height="21" rx="6" class="pr-plot"/>
+<circle cx="270.4" cy="510.4" r="1.03" class="pr-o"/>
+<circle cx="266.0" cy="507.0" r="1.11" class="pr-o"/>
+<circle cx="267.6" cy="508.6" r="1.19" class="pr-o"/>
+<circle cx="275.3" cy="508.0" r="1.01" class="pr-b"/>
+<circle cx="274.9" cy="509.3" r="1.15" class="pr-b"/>
+<circle cx="275.3" cy="510.4" r="0.84" class="pr-b"/>
+<circle cx="270.3" cy="515.1" r="1.15" class="pr-k"/>
+<circle cx="272.5" cy="515.8" r="0.91" class="pr-k"/>
+<circle cx="267.8" cy="516.4" r="1.17" class="pr-k"/>
+<rect x="261.0" y="525" width="21" height="21" rx="6" class="pr-plot"/>
+<circle cx="265.8" cy="531.0" r="0.71" class="pr-o"/>
+<circle cx="268.5" cy="533.5" r="1.15" class="pr-o"/>
+<circle cx="266.9" cy="534.5" r="0.67" class="pr-o"/>
+<circle cx="276.6" cy="534.3" r="1.10" class="pr-b"/>
+<circle cx="274.3" cy="531.6" r="0.85" class="pr-b"/>
+<circle cx="273.3" cy="533.6" r="0.97" class="pr-b"/>
+<circle cx="273.2" cy="542.4" r="0.79" class="pr-k"/>
+<circle cx="274.6" cy="539.6" r="0.67" class="pr-k"/>
+<circle cx="267.3" cy="540.9" r="1.30" class="pr-k"/>
+<rect x="285.0" y="501" width="21" height="21" rx="6" class="pr-plot"/>
+<circle cx="290.4" cy="508.9" r="0.80" class="pr-o"/>
+<circle cx="292.9" cy="508.2" r="1.04" class="pr-o"/>
+<circle cx="293.1" cy="510.1" r="1.29" class="pr-o"/>
+<circle cx="301.5" cy="512.0" r="1.00" class="pr-b"/>
+<circle cx="301.4" cy="508.2" r="0.81" class="pr-b"/>
+<circle cx="300.9" cy="508.7" r="0.68" class="pr-b"/>
+<circle cx="296.5" cy="516.2" r="0.96" class="pr-k"/>
+<circle cx="294.1" cy="516.9" r="0.89" class="pr-k"/>
+<circle cx="293.1" cy="518.9" r="0.66" class="pr-k"/>
+<rect x="285.0" y="525" width="21" height="21" rx="6" class="pr-plot"/>
+<circle cx="291.7" cy="529.5" r="0.74" class="pr-o"/>
+<circle cx="294.2" cy="531.4" r="1.26" class="pr-o"/>
+<circle cx="291.3" cy="534.0" r="0.92" class="pr-o"/>
+<circle cx="301.7" cy="533.8" r="0.90" class="pr-b"/>
+<circle cx="298.0" cy="534.4" r="0.69" class="pr-b"/>
+<circle cx="302.0" cy="535.6" r="0.85" class="pr-b"/>
+<circle cx="295.7" cy="539.7" r="0.84" class="pr-k"/>
+<circle cx="293.3" cy="540.0" r="0.91" class="pr-k"/>
+<circle cx="298.0" cy="539.2" r="1.20" class="pr-k"/>
+<text x="261.0" y="565.0" class="pr-type" text-anchor="start">SupPlotsSpec</text>
+<text x="436.0" y="360.0" class="pr-note" text-anchor="end">one function, one return type</text>
+<rect x="20" y="628" width="440" height="280" rx="14" class="pr-card"/>
+<text x="44.0" y="664.0" class="pr-num" text-anchor="start">03</text>
+<text x="44" y="692" class="pr-title">Explicitness<tspan class="pr-soft"> over implicitness</tspan></text>
+<text x="44.0" y="743.5" class="pr-code pr-faint" text-anchor="start">vln()</text>
+<line x1="42" y1="739.5" x2="82.2" y2="739.5" class="pr-strike"/>
+<line x1="170" y1="739" x2="202" y2="739" class="pr-arrow"/>
+<path d="M201,735 L208,739 L201,743" class="pr-arrow"/>
+<rect x="216" y="726" width="78.0" height="26" rx="7" class="pr-chip"/>
+<text x="226.0" y="743.5" class="pr-code" text-anchor="start">violin()</text>
+<text x="44.0" y="795.5" class="pr-code pr-faint" text-anchor="start">inc_dims=</text>
+<line x1="42" y1="791.5" x2="111.2" y2="791.5" class="pr-strike"/>
+<line x1="170" y1="791" x2="202" y2="791" class="pr-arrow"/>
+<path d="M201,787 L208,791 L201,795" class="pr-arrow"/>
+<rect x="216" y="778" width="157.8" height="26" rx="7" class="pr-chip"/>
+<text x="226.0" y="795.5" class="pr-code" text-anchor="start">include_dimensions=</text>
+<text x="44.0" y="847.5" class="pr-code pr-faint" text-anchor="start">hi_exp_genes()</text>
+<line x1="42" y1="843.5" x2="147.5" y2="843.5" class="pr-strike"/>
+<line x1="170" y1="843" x2="202" y2="843" class="pr-arrow"/>
+<path d="M201,839 L208,843 L201,847" class="pr-arrow"/>
+<rect x="216" y="830" width="201.2" height="26" rx="7" class="pr-chip"/>
+<text x="226.0" y="847.5" class="pr-code" text-anchor="start">highest_expressed_genes()</text>
+<rect x="20" y="932" width="440" height="280" rx="14" class="pr-card"/>
+<text x="44.0" y="968.0" class="pr-num" text-anchor="start">04</text>
+<text x="44" y="996" class="pr-title">Simplicity<tspan class="pr-soft"> &amp; expressiveness</tspan></text>
+<text x="44.0" y="1040.0" class="pr-code pr-faint" text-anchor="start">cl.plotting.plot_umap()</text>
+<line x1="42" y1="1036" x2="212.8" y2="1036" class="pr-strike"/>
+<text x="44.0" y="1082.0" class="pr-ns" text-anchor="start">cl.</text>
+<rect x="78" y="1064" width="49.0" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="88.0" y="1081.5" class="pr-code" text-anchor="start">umap</text>
+<rect x="135.0" y="1064" width="41.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="145.0" y="1081.5" class="pr-code" text-anchor="start">pca</text>
+<rect x="184.75" y="1064" width="49.0" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="194.8" y="1081.5" class="pr-code" text-anchor="start">tsne</text>
+<rect x="241.75" y="1064" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="251.8" y="1081.5" class="pr-code" text-anchor="start">spatial</text>
+<rect x="320.5" y="1064" width="63.5" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="330.5" y="1081.5" class="pr-code" text-anchor="start">violin</text>
+<rect x="78" y="1100" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="88.0" y="1117.5" class="pr-code" text-anchor="start">boxplot</text>
+<rect x="156.75" y="1100" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="166.8" y="1117.5" class="pr-code" text-anchor="start">dotplot</text>
+<rect x="235.5" y="1100" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="245.5" y="1117.5" class="pr-code" text-anchor="start">heatmap</text>
+<rect x="314.25" y="1100" width="70.8" height="26" rx="7" class="pr-chip pr-chip-on"/>
+<text x="324.2" y="1117.5" class="pr-code" text-anchor="start">volcano</text>
+</svg>

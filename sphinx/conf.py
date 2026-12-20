@@ -197,15 +197,21 @@ intersphinx_mapping = {
 add_module_names = False
 
 
-def drop_thebelab_files(app, pagename, templatename, context, doctree):
-    """Remove the links to the thebelab files.
+# Files jupyter_sphinx links on every page for features this site does not use. The
+# thebelab files are not even copied, so they ended in 404 errors. The other two load
+# Jupyter widgets: remove them from this list if a page ever shows one.
+UNUSED_FILES = ("thebelab", "require.min.js", "embed-amd.js")
 
-    jupyter_sphinx links them on every page, but copies them only when thebelab is
-    configured, so each page load ended in two 404 errors.
-    """
+
+def drop_unused_files(app, pagename, templatename, context, doctree):
+    """Remove the links to the unused files of jupyter_sphinx."""
     for key in ("script_files", "css_files"):
-        context[key] = [file for file in context[key] if "thebelab" not in str(file.filename)]
+        context[key] = [
+            file
+            for file in context[key]
+            if not any(name in str(file.filename) for name in UNUSED_FILES)
+        ]
 
 
 def setup(app):
-    app.connect("html-page-context", drop_thebelab_files)
+    app.connect("html-page-context", drop_unused_files)

@@ -97,14 +97,51 @@ Showcase
 .. raw:: html
 
    <div class="cl-show">
-     <a class="cl-show-card" href="gallery.html#velocity-stream"><img src="_static/gallery/velocity-stream.svg" alt="" loading="lazy" /><span>RNA velocity</span></a>
-     <a class="cl-show-card" href="gallery.html#spatial-brain"><img class="cl-show-full" src="_static/showcase-spatial.webp" alt="" loading="lazy" /><span>Spatial</span></a>
-     <a class="cl-show-card" href="gallery.html#cluster-outlines"><img src="_static/gallery/cluster-outlines.svg" alt="" loading="lazy" /><span>Cluster outlines</span></a>
-     <a class="cl-show-card" href="gallery.html#annotated-heatmap"><img src="_static/gallery/annotated-heatmap.svg" alt="" loading="lazy" /><span>Annotated heatmap</span></a>
-     <a class="cl-show-card" href="gallery.html#dotplot"><img src="_static/gallery/dotplot.svg" alt="" loading="lazy" /><span>Dotplot</span></a>
-     <a class="cl-show-card" href="gallery.html#stacked-violin"><img src="_static/gallery/stacked-violin.svg" alt="" loading="lazy" /><span>Stacked violin</span></a>
-     <a class="cl-show-card" href="gallery.html#boxplot-brackets"><img src="_static/gallery/boxplot-brackets.svg" alt="" loading="lazy" /><span>Significance brackets</span></a>
-     <a class="cl-show-card" href="gallery.html#volcano"><img src="_static/gallery/volcano.svg" alt="" loading="lazy" /><span>Volcano</span></a>
+     <div class="cl-show-card" role="group" aria-label="Embeddings">
+       <a class="cl-show-plot" href="gallery.html#velocity-stream"><img src="_static/gallery/velocity-stream.svg" alt="" loading="lazy" /><span><b>Embeddings</b>RNA velocity</span></a>
+       <a class="cl-show-plot" href="gallery.html#umap-cell-types" hidden><img src="_static/gallery/umap-cell-types.svg" alt="" loading="lazy" /><span><b>Embeddings</b>Cell types</span></a>
+       <a class="cl-show-plot" href="gallery.html#umap-embryo" hidden><img src="_static/gallery/umap-embryo.svg" alt="" loading="lazy" /><span><b>Embeddings</b>A whole embryo</span></a>
+       <a class="cl-show-plot" href="gallery.html#tsne-outline" hidden><img src="_static/gallery/tsne-outline.svg" alt="" loading="lazy" /><span><b>Embeddings</b>t-SNE with an outline</span></a>
+       <a class="cl-show-plot" href="gallery.html#umap-brain" hidden><img src="_static/gallery/umap-brain.webp" alt="" loading="lazy" /><span><b>Embeddings</b>2.1 million cells</span></a>
+     </div>
+     <div class="cl-show-card" role="group" aria-label="Spatial">
+       <a class="cl-show-plot" href="gallery.html#spatial-brain"><img class="cl-show-full" src="_static/showcase-spatial.webp" alt="" loading="lazy" /><span><b>Spatial</b>Brain section</span></a>
+       <a class="cl-show-plot" href="gallery.html#expression-brain-section" hidden><img src="_static/gallery/expression-brain-section.svg" alt="" loading="lazy" /><span><b>Spatial</b>Expression on tissue</span></a>
+       <a class="cl-show-plot" href="gallery.html#spatial-lymph-node" hidden><img src="_static/gallery/spatial-lymph-node.svg" alt="" loading="lazy" /><span><b>Spatial</b>Lymph node</span></a>
+       <a class="cl-show-plot" href="gallery.html#spatial-embryo" hidden><img src="_static/gallery/spatial-embryo.svg" alt="" loading="lazy" /><span><b>Spatial</b>Embryo</span></a>
+       <a class="cl-show-plot" href="gallery.html#spatial-tumor" hidden><img src="_static/gallery/spatial-tumor.svg" alt="" loading="lazy" /><span><b>Spatial</b>Tumor</span></a>
+     </div>
+     <div class="cl-show-card" role="group" aria-label="Clusters">
+       <a class="cl-show-plot" href="gallery.html#cluster-outlines"><img src="_static/gallery/cluster-outlines.svg" alt="" loading="lazy" /><span><b>Clusters</b>Cluster outlines</span></a>
+       <a class="cl-show-plot" href="gallery.html#embedding-density" hidden><img src="_static/gallery/embedding-density.svg" alt="" loading="lazy" /><span><b>Clusters</b>Cell density</span></a>
+       <a class="cl-show-plot" href="gallery.html#multimodal-umap" hidden><img src="_static/gallery/multimodal-umap.svg" alt="" loading="lazy" /><span><b>Clusters</b>RNA and protein</span></a>
+     </div>
+     <div class="cl-show-card" role="group" aria-label="Heatmaps">
+       <a class="cl-show-plot" href="gallery.html#annotated-heatmap"><img src="_static/gallery/annotated-heatmap.svg" alt="" loading="lazy" /><span><b>Heatmaps</b>Annotated heatmap</span></a>
+       <a class="cl-show-plot" href="gallery.html#heatmap" hidden><img src="_static/gallery/heatmap.svg" alt="" loading="lazy" /><span><b>Heatmaps</b>Heatmap</span></a>
+       <a class="cl-show-plot" href="gallery.html#matrixplot" hidden><img src="_static/gallery/matrixplot.svg" alt="" loading="lazy" /><span><b>Heatmaps</b>Matrixplot</span></a>
+       <a class="cl-show-plot" href="gallery.html#tracksplot" hidden><img src="_static/gallery/tracksplot.svg" alt="" loading="lazy" /><span><b>Heatmaps</b>Tracks</span></a>
+     </div>
+     <div class="cl-show-card" role="group" aria-label="Marker genes">
+       <a class="cl-show-plot" href="gallery.html#dotplot"><img src="_static/gallery/dotplot.svg" alt="" loading="lazy" /><span><b>Marker genes</b>Dotplot</span></a>
+       <a class="cl-show-plot" href="gallery.html#stacked-violin" hidden><img src="_static/gallery/stacked-violin.svg" alt="" loading="lazy" /><span><b>Marker genes</b>Stacked violin</span></a>
+       <a class="cl-show-plot" href="gallery.html#expression-grid" hidden><img src="_static/gallery/expression-grid.svg" alt="" loading="lazy" /><span><b>Marker genes</b>Side by side</span></a>
+       <a class="cl-show-plot" href="gallery.html#blend" hidden><img src="_static/gallery/blend.svg" alt="" loading="lazy" /><span><b>Marker genes</b>Two genes blended</span></a>
+     </div>
+     <div class="cl-show-card" role="group" aria-label="Distributions">
+       <a class="cl-show-plot" href="gallery.html#boxplot-brackets"><img src="_static/gallery/boxplot-brackets.svg" alt="" loading="lazy" /><span><b>Distributions</b>Significance brackets</span></a>
+       <a class="cl-show-plot" href="gallery.html#violin" hidden><img src="_static/gallery/violin.svg" alt="" loading="lazy" /><span><b>Distributions</b>Violin</span></a>
+       <a class="cl-show-plot" href="gallery.html#ridge" hidden><img src="_static/gallery/ridge.svg" alt="" loading="lazy" /><span><b>Distributions</b>Ridge</span></a>
+       <a class="cl-show-plot" href="gallery.html#multimodal-violin" hidden><img src="_static/gallery/multimodal-violin.svg" alt="" loading="lazy" /><span><b>Distributions</b>Protein levels</span></a>
+     </div>
+     <div class="cl-show-card" role="group" aria-label="Differential expression">
+       <a class="cl-show-plot" href="gallery.html#volcano"><img src="_static/gallery/volcano.svg" alt="" loading="lazy" /><span><b>Differential expression</b>Volcano</span></a>
+       <a class="cl-show-plot" href="gallery.html#highest-expressed-genes" hidden><img src="_static/gallery/highest-expressed-genes.svg" alt="" loading="lazy" /><span><b>Differential expression</b>Highest expressed genes</span></a>
+     </div>
+     <div class="cl-show-card" role="group" aria-label="Composition and quality">
+       <a class="cl-show-plot" href="gallery.html#bar-proportions"><img src="_static/gallery/bar-proportions.svg" alt="" loading="lazy" /><span><b>Composition and quality</b>Proportions</span></a>
+       <a class="cl-show-plot" href="gallery.html#scatter-quality" hidden><img src="_static/gallery/scatter-quality.svg" alt="" loading="lazy" /><span><b>Composition and quality</b>Quality control</span></a>
+     </div>
    </div>
    <p class="cl-more"><a href="gallery.html">See the full gallery <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
 
@@ -160,27 +197,6 @@ Why Cellestial
        <a class="cl-why-link" href="features.html#saving-and-exporting">Saving <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
      </div>
    </div>
-
-A taste
--------
-
-Color a UMAP by cell type:
-
-.. code-block:: python
-
-   import cellestial as cl
-
-   data = cl.datasets.pbmc3k()
-
-   cl.umap(data, "cell_type", axis_type="arrow")
-
-Pass a gene instead, and add to the plot with ``+``:
-
-.. code-block:: python
-
-   from ggrust import *
-
-   cl.umap(data, "LYZ", axis_type="arrow") + ggtitle("LYZ") + ggsize(500, 400)
 
 .. toctree::
    :hidden:

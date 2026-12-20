@@ -166,3 +166,43 @@ function attachThumbnails(apiLinks, manifest, thumbnailRoot) {
         }
     });
 }
+
+/* Showcase on the landing page: step through the plots of a card */
+document.addEventListener("DOMContentLoaded", () => {
+    for (const card of document.querySelectorAll(".cl-show-card")) {
+        const plots = [...card.querySelectorAll(".cl-show-plot")];
+        if (plots.length < 2) continue;
+        let current = 0;
+
+        const count = document.createElement("span");
+        count.className = "cl-show-count";
+        const load = (index) => {
+            plots.at(index % plots.length).querySelector("img").loading = "eager";
+        };
+        const show = (index) => {
+            plots[current].hidden = true;
+            current = (index + plots.length) % plots.length;
+            plots[current].hidden = false;
+            count.textContent = `${current + 1}/${plots.length}`;
+        };
+        const addButton = (name, label, sign, step) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = `cl-show-step cl-show-${name}`;
+            button.setAttribute("aria-label", `${label} plot, ${card.getAttribute("aria-label")}`);
+            button.textContent = sign;
+            button.addEventListener("click", () => {
+                show(current + step);
+                load(current + step);
+            });
+            card.append(button);
+        };
+        addButton("previous", "Previous", "\u276E", -1);
+        addButton("next", "Next", "\u276F", 1);
+        card.append(count);
+        show(0);
+
+        // fetch the neighbor once the card has attention, so that a click shows it at once
+        card.addEventListener("pointerenter", () => load(current + 1));
+    }
+});

@@ -806,25 +806,56 @@ html[data-theme="dark"] .bd-content .cl-plot img { filter: none; }
 /* the first section starts below the hero plot */
 .bd-article:has(.cl-hero-plot) section#fast-at-any-size { clear: both; }
 .cl-show { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.cl-show-card,
-.cl-show-card:link,
-.cl-show-card:visited {
-    display: block;
+.cl-show-card {
+    position: relative;
+    container-type: inline-size;
     overflow: hidden;
     border: 1px solid var(--cl-rule);
     border-radius: 12px;
     background: var(--cl-card);
-    color: var(--cl-ink);
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-decoration: none;
     transition: border-color 0.2s;
 }
-.cl-show-card:hover { border-color: var(--cl-accent); color: var(--cl-ink); }
-.cl-show-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 0.5rem; background: #ffffff; }
-html[data-theme="dark"] .bd-content .cl-show-card img { filter: none; border-radius: 0; }
-.cl-show-card img.cl-show-full { padding: 0; object-fit: cover; }
-.cl-show-card span { display: block; padding: 0.6rem 0.9rem; }
+.cl-show-card:hover { border-color: var(--cl-accent); }
+.cl-show-plot,
+.cl-show-plot:link,
+.cl-show-plot:visited,
+.cl-show-plot:hover { display: block; color: var(--cl-ink-soft); font-size: 0.85rem; text-decoration: none; }
+.cl-show-plot[hidden] { display: none; }
+.cl-show-plot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 0.5rem; background: #ffffff; }
+html[data-theme="dark"] .bd-content .cl-show-plot img { filter: none; border-radius: 0; }
+.cl-show-plot img.cl-show-full { padding: 0; object-fit: cover; }
+.cl-show-plot span { display: block; padding: 0.6rem 0.9rem; }
+.cl-show-plot b { display: block; color: var(--cl-ink); font-size: 0.95rem; font-weight: 500; }
+/* previous and next, over the edges of the image and halfway down its 4:3 shape */
+.cl-show-step {
+    position: absolute;
+    top: calc(37.5cqw - 1.05rem);
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(20, 24, 48, 0.78);
+    color: #ffffff;
+    font-size: 0.85rem;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+}
+.cl-show-step:hover { background: #141830; }
+.cl-show-previous { left: 0.5rem; }
+.cl-show-next { right: 0.5rem; }
+.cl-show-count { position: absolute; right: 0.9rem; bottom: 0.65rem; font: 0.72rem var(--cl-mono); color: var(--cl-ink-soft); }
+.cl-show-card:hover .cl-show-step,
+.cl-show-step:focus-visible { opacity: 1; }
+/* without hovering the buttons are always there, so they get a row of their own */
+@media (hover: none) {
+    .cl-show-step { top: auto; bottom: 0.6rem; opacity: 1; }
+    .cl-show-plot span { padding-bottom: 3.3rem; }
+    .cl-show-count { right: 0; left: 0; bottom: 1.1rem; text-align: center; pointer-events: none; }
+}
+
 .cl-more { margin: 1rem 0 0; }
 
 .cl-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }

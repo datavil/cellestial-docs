@@ -738,6 +738,41 @@ figure.cl-figure figcaption {
 }
 figure.cl-figure figcaption p { margin: 0; }
 
+/* ── Gallery (sphinx/_ext/gallery.py) ──────────────────────────────────── */
+.cl-gallery.container {
+    max-width: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+    margin: 1.25rem 0 2.5rem;
+}
+.cl-plot.container {
+    padding: 1rem;
+    background: var(--cl-card);
+    border: 1px solid var(--cl-rule);
+    border-radius: 14px;
+}
+.cl-plot-wide { grid-column: 1 / -1; }
+/* plots have a white background in both themes */
+.cl-plot > a.image-reference { display: block; background: #ffffff; border-radius: 8px; overflow: hidden; }
+.cl-plot img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+/* the theme dims images in dark mode, which changes the colors of a plot */
+html[data-theme="dark"] .bd-content .cl-plot img { filter: none; }
+.cl-plot-wide img { aspect-ratio: auto; height: auto; }
+.cl-plot p.cl-plot-title {
+    margin: 0.9rem 0 0;
+    font-family: var(--cl-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    color: var(--cl-ink);
+}
+.cl-plot p.cl-plot-data { margin: 0.15rem 0 0.8rem; font: 0.72rem var(--cl-mono); color: var(--cl-ink-soft); }
+.cl-plot details.sd-dropdown { margin-bottom: 0 !important; }
+@media (max-width: 768px) { .cl-gallery.container { grid-template-columns: minmax(0, 1fr); } }
+
 /* sections after the hero start below the art */
 .bd-article:has(.cl-hero-art) section#installation { clear: both; }
 

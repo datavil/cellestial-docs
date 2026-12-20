@@ -490,7 +490,7 @@ Any argument related to color accepts HEX, RGB, or named colors.
 
 .. dropdown:: Overriding the discrete palette
 
-   For categorical keys, cellestial defaults to ``scale_color_brewer(palette="Set2")``. 
+   For categorical keys, cellestial defaults to bright dusk, its own palette of 30 colors.
    Override it by adding a different color palette.
 
    .. code-block:: python

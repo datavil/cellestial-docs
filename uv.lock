@@ -446,7 +446,7 @@ docs = [
 requires-dist = [
     { name = "anndata", specifier = ">=0.10.8,<1.0" },
     { name = "cellestial", specifier = ">=1.0.2" },
-    { name = "ggrust", specifier = ">=1.0.0,<2.0" },
+    { name = "ggrust", specifier = ">=1.3.0,<2.0" },
     { name = "matplotlib", marker = "extra == 'extras'", specifier = ">=3.9,<4.0" },
     { name = "polars", extras = ["pyarrow"], specifier = ">=1.30.0,<2.0.0" },
     { name = "scanpy", extras = ["leiden"], marker = "extra == 'extras'", specifier = ">=1.10.4,<2.0.0" },
@@ -1354,19 +1354,19 @@ wheels = [
 
 [[package]]
 name = "ggrust"
-version = "1.1.0"
+version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "polars" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c7/75/204b8cbed781159e5b78d9c3accf9ce729e062acd7aec1c5f8643e4cf78a/ggrust-1.1.0.tar.gz", hash = "sha256:f88b5843904cac2ec161407c2659a68c7989e5baaac526c06608a433a887d10c", size = 3094021, upload-time = "2026-11-24T20:36:45.492Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3e/e4/b04d5c3aaf9098b56985e630eabb21d1c7a4fb4d528a4e28a684cdf57f1d/ggrust-1.3.0.tar.gz", hash = "sha256:4562c4da793853eb4bfdcc0fdb3f59d7473ffb60b5a7e5e2b081d6248be00f62", size = 3104840, upload-time = "2026-12-05T19:21:25.687Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4d/9e/73da47c55288d979e0699693d464f0b2035926ba245676aebbbc99577068/ggrust-1.1.0-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:41090e368629f7c82928783c486ed8cb99b287c3b2f0d869597e3398f3bcce87", size = 9800466, upload-time = "2026-11-24T20:36:31.497Z" },
-    { url = "https://files.pythonhosted.org/packages/f3/e7/4066b6d1f8c4dcdf2c8092839a89fa94247c494865dd0dff3ade5489c2b2/ggrust-1.1.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:578b4c1dfcb3e30f8d1415943e7187bcbe436ca60ad8d34e24602accb30ddf22", size = 9284128, upload-time = "2026-11-24T20:36:33.752Z" },
-    { url = "https://files.pythonhosted.org/packages/87/3d/e90d8aae52f1c2cfbfff42cfba63cb6213daefe723bc94a7d0a9fa9fd68d/ggrust-1.1.0-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:9d2bf3386feec3620f02a1f7e2bdb78b018b616d956a558c15581f10ae593760", size = 9664196, upload-time = "2026-11-24T20:36:35.636Z" },
-    { url = "https://files.pythonhosted.org/packages/bb/bf/a66ebd84be9b28faf314ac6476b688d547f32752e5bcb369eea28468d743/ggrust-1.1.0-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:be8ddabbcab1b5bb40d324b02bd0c7f35b2f5f58c283653c47abbc180be178d3", size = 10118885, upload-time = "2026-11-24T20:36:38.07Z" },
-    { url = "https://files.pythonhosted.org/packages/d7/6b/24a325476eb1f984a564b5b883441853e04d27eea395a45c8cc1dbdc1894/ggrust-1.1.0-cp311-abi3-win_amd64.whl", hash = "sha256:28cfc1ee5cc3888d14f40911c0ab7f8e106021043889a2e408389b11f5ac17af", size = 10172530, upload-time = "2026-11-24T20:36:40.812Z" },
-    { url = "https://files.pythonhosted.org/packages/fa/4b/fd842d0c0ed021ec87df249087de412c7af18feaa2143c06c1a090c07948/ggrust-1.1.0-cp311-abi3-win_arm64.whl", hash = "sha256:5bf2cf8c6760363f72f623ee65e2ccf21148c2fbda2502cf152242b297b2e2ae", size = 9349748, upload-time = "2026-11-24T20:36:43.475Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/b3/9f9df137cd3c3c0a1dd6021e6408726bb22c754f661f092ef6c7f0d7ed09/ggrust-1.3.0-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:6adb95e39d97e84f3ccb49ed94cde8cc6f5d206581b93fcc4d123260c97f4267", size = 9814521, upload-time = "2026-12-05T19:21:10.378Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/7d/0dcd2e9989392dbd50584087f536d635cb00c9b133ee062e470644a449ee/ggrust-1.3.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:7662e297259da1872a7e66b1b9e3ae0c669dd6b46f9a7e220210ea321a44b244", size = 9302265, upload-time = "2026-12-05T19:21:12.632Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/2e/f211e1660bd0e39d236e62211693922859193057ef44831f4a5311760b52/ggrust-1.3.0-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:c17718d65613dfb7886c67eb98ad028ca6f2118c40a35a1d6dcc7ab078a2c1ff", size = 9680850, upload-time = "2026-12-05T19:21:15.442Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/50/fb6e7c60497c029cff4407be25bf70aec2939140574da027ea4304e57ea1/ggrust-1.3.0-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:78e8b788195114cf7d392e9f67bd36947c6a47ab660c5fb70b593ea489465ece", size = 10134853, upload-time = "2026-12-05T19:21:18.29Z" },
+    { url = "https://files.pythonhosted.org/packages/92/e0/c1b9f1f86f8635e1dbcc25bb23564cae93ccd4527a6e917f05c39f5417a7/ggrust-1.3.0-cp311-abi3-win_amd64.whl", hash = "sha256:78cc27a70f45fd713d796895c41b41286ab52dceca874a912657b09553a11ba7", size = 10185773, upload-time = "2026-12-05T19:21:21.027Z" },
+    { url = "https://files.pythonhosted.org/packages/59/74/96067d0036da7c612e897846541332c209cbb98423420c42a728c40b3b21/ggrust-1.3.0-cp311-abi3-win_arm64.whl", hash = "sha256:c8d1b0d6d5c7973ac88406b48eccfc048acd0c6ea4dca04dff4b1f908dd7bc40", size = 9362138, upload-time = "2026-12-05T19:21:23.533Z" },
 ]
 
 [[package]]

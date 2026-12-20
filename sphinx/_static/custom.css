@@ -507,28 +507,17 @@ button.type-toggle:hover {
 }
 
 /* ── Home page hero ────────────────────────────────────────────────────── */
-.cl-hero-art {
+.cl-hero-plot.container {
     float: right;
-    position: relative;
-    /* about as tall as the hero text beside it, so the next section starts below both */
-    width: min(32%, 340px);
-    aspect-ratio: 1;
-    margin: 2.2rem 0 1.5rem 2.5rem;
+    width: auto;
+    margin: 1.4rem 0 1rem 2.5rem;
+    padding: 1rem 1rem 0.6rem;
     border: 1px solid var(--cl-rule);
     border-radius: 18px;
-    /* plain tint: a dot texture behind a logo made of dots competes with it */
-    background: radial-gradient(circle at 50% 50%, var(--cl-tint), transparent 70%), var(--cl-card);
-    overflow: hidden;
-    display: grid;
-    place-items: center;
+    background: var(--cl-card);
 }
-.cl-hero-art img {
-    position: relative;
-    width: 60%;
-    height: auto;
-    /* the C's weight sits left of its box; nudge it to look centred */
-    transform: translateX(4%);
-}
+.cl-hero-plot .jupyter_container { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.cl-hero-plot .cl-hero-note { margin: 0.5rem 0 0; font: 0.72rem var(--cl-mono); color: var(--cl-ink-soft); text-align: center; }
 
 .cl-eyebrow {
     margin: 2.2rem 0 0.4rem;
@@ -537,7 +526,7 @@ button.type-toggle:hover {
     text-transform: uppercase;
     color: var(--cl-accent);
 }
-.bd-article:has(.cl-hero-art) > section > h1 {
+.bd-article:has(.cl-hero-plot) h1 {
     font-size: clamp(3rem, 7vw, 5.2rem);
     line-height: 0.95;
     letter-spacing: -0.045em;
@@ -775,6 +764,8 @@ figure.cl-figure figcaption p { margin: 0; }
     align-items: start;
     margin: 1.25rem 0 2.5rem;
 }
+/* jump to a linked plot: animating past dozens of images can stop short of it */
+html:has(.cl-gallery) { scroll-behavior: auto; }
 .cl-plot.container {
     padding: 1rem;
     background: var(--cl-card);
@@ -783,7 +774,7 @@ figure.cl-figure figcaption p { margin: 0; }
 }
 .cl-plot-wide { grid-column: 1 / -1; }
 /* plots have a white background in both themes */
-.cl-plot img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #ffffff; border-radius: 8px; }
+.cl-plot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #ffffff; border-radius: 8px; }
 /* the theme dims images in dark mode, which changes the colors of a plot */
 html[data-theme="dark"] .bd-content .cl-plot img { filter: none; }
 .cl-plot-wide img { aspect-ratio: auto; height: auto; }
@@ -799,13 +790,51 @@ html[data-theme="dark"] .bd-content .cl-plot img { filter: none; }
 .cl-plot details.sd-dropdown { margin-bottom: 0 !important; }
 @media (max-width: 768px) { .cl-gallery.container { grid-template-columns: minmax(0, 1fr); } }
 
-/* sections after the hero start below the art */
-.bd-article:has(.cl-hero-art) section#installation { clear: both; }
-
-@media (max-width: 768px) {
-    /* the header already shows the mark on phones */
-    .cl-hero-art { display: none; }
+/* ── Home page sections ───────────────────────────────────────────────── */
+/* the first section starts below the hero plot */
+.bd-article:has(.cl-hero-plot) section#fast-at-any-size { clear: both; }
+.cl-show { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.cl-show-card,
+.cl-show-card:link,
+.cl-show-card:visited {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--cl-rule);
+    border-radius: 12px;
+    background: var(--cl-card);
+    color: var(--cl-ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s;
 }
+.cl-show-card:hover { border-color: var(--cl-accent); color: var(--cl-ink); }
+.cl-show-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 0.5rem; background: #ffffff; }
+html[data-theme="dark"] .bd-content .cl-show-card img { filter: none; border-radius: 0; }
+.cl-show-card span { display: block; padding: 0.6rem 0.9rem; }
+.cl-more { margin: 1rem 0 0; }
+
+.cl-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.cl-why-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem 1.3rem;
+    border: 1px solid var(--cl-rule);
+    border-radius: 12px;
+    background: var(--cl-card);
+}
+.cl-why-card p { margin: 0; }
+.cl-why-head { font: 600 1.1rem var(--cl-display); letter-spacing: -0.02em; color: var(--cl-ink); }
+/* fontawesome replaces the i elements with svg */
+.cl-why-head :is(i, svg) { width: 1.25em; margin-right: 0.55rem; color: var(--cl-accent); }
+.cl-why-card p.cl-why-text { margin: 0.6rem 0 0.9rem; font-size: 0.92rem; line-height: 1.55; color: var(--cl-ink-soft); }
+.cl-why-link { margin-top: auto; font-size: 0.88rem; }
+@media (max-width: 960px) {
+    /* no room beside the text, and no hovering on a phone */
+    .cl-hero-plot.container { display: none; }
+    .cl-show, .cl-why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) { .cl-why { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Mobile fallbacks ──────────────────────────────────────────────────── */
 .mobile-plot {

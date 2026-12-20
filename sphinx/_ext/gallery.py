@@ -25,6 +25,7 @@ disk, the brain atlas, expects ``brain.h5ad`` in the current directory.
 import ast
 import functools
 import hashlib
+import html
 import json
 import re
 import sys
@@ -53,6 +54,19 @@ def image_name(name: str, *, raster: bool) -> str:
     return f"{name}.webp" if raster else f"{name}.svg"
 
 
+def image_tag(name: str, text: str, *, raster: bool) -> str:
+    """Return the HTML of an image. The size of an SVG keeps the page still while it loads."""
+    file_name = image_name(name, raster=raster)
+    size = None
+    if not raster:
+        with (IMAGE_DIRECTORY / file_name).open(encoding="utf-8") as file:
+            size = re.search(r'width="\d+" height="\d+"', file.read(300))
+    return (
+        f'<img src="_static/gallery/{file_name}" alt="{html.escape(text)}" loading="lazy"'
+        f"{' ' + size[0] if size else ''} />"
+    )
+
+
 def read_manifest() -> dict[str, str]:
     return json.loads(MANIFEST_PATH.read_text()) if MANIFEST_PATH.exists() else {}
 
@@ -75,13 +89,13 @@ class GalleryPlot(Directive):
         if read_manifest().get(name) != code_digest("\n".join(self.content)):
             logger.warning("gallery image %s is out of date, run sphinx/_ext/gallery.py", name)
         card = nodes.container(
-            classes=["cl-plot", *(["cl-plot-wide"] if "wide" in self.options else [])]
+            ids=[name], classes=["cl-plot", *(["cl-plot-wide"] if "wide" in self.options else [])]
         )
-        image = f"_static/gallery/{image_name(name, raster='raster' in self.options)}"
+        image = image_tag(name, f"{title}. {data}.", raster="raster" in self.options)
         lines = [
-            f".. image:: {image}",
-            f"   :alt: {title}. {data}.",
-            "   :loading: lazy",
+            ".. raw:: html",
+            "",
+            f"   {image}",
             "",
             ".. rst-class:: cl-plot-title",
             "",

@@ -1,9 +1,22 @@
+:html_theme.sidebar_secondary.remove:
+
+.. container:: cl-hero-plot
+
+   .. jupyter-execute::
+      :hide-code:
+
+      from ggrust import ggsize
+
+      import cellestial as cl
+
+      cl.umap(cl.datasets.pbmc3k(), "cell_type", axis_type="arrow") + ggsize(540, 345)
+
+   .. raw:: html
+
+      <p class="cl-hero-note">A live plot: hover a cell.</p>
+
 .. raw:: html
 
-   <div class="cl-hero-art" aria-hidden="true">
-     <img class="only-light" src="_static/cellestial-mark-light.svg" alt="" />
-     <img class="only-dark" src="_static/cellestial-mark-dark.svg" alt="" />
-   </div>
    <p class="mobile-experience-notice">
      <strong>For the best experience,</strong><br />
      browse Cellestial website on a computer.
@@ -35,6 +48,12 @@ The *grammar of graphics* for single-cell omics.
      <li>Powered by <a href="https://www.pola.rs/"><b>Polars</b></a></li>
      <li>Graphics by <a href="https://ggrust.datavil.org/"><b>ggrust</b></a></li>
    </ul>
+
+Fast at any size
+----------------
+
+.. raw:: html
+
    <a class="cl-scale" href="performance.html#example-2-million-cells">
      <span class="cl-scale-item"><b>2.1 million</b> cells</span>
      <span class="cl-scale-item"><b>29 GB</b> file</span>
@@ -43,8 +62,99 @@ The *grammar of graphics* for single-cell omics.
      <span class="cl-scale-note">A human brain atlas colored by cell class on a laptop, read from a cytoplex store. A gene takes 2.6 seconds. See how <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
    </a>
 
-Installation
+Showcase
+--------
+
+.. raw:: html
+
+   <div class="cl-show">
+     <a class="cl-show-card" href="gallery.html#velocity-stream"><img src="_static/gallery/velocity-stream.svg" alt="" loading="lazy" /><span>RNA velocity</span></a>
+     <a class="cl-show-card" href="gallery.html#spatial-tumor"><img src="_static/gallery/spatial-tumor.svg" alt="" loading="lazy" /><span>Spatial</span></a>
+     <a class="cl-show-card" href="gallery.html#cluster-outlines"><img src="_static/gallery/cluster-outlines.svg" alt="" loading="lazy" /><span>Cluster outlines</span></a>
+     <a class="cl-show-card" href="gallery.html#annotated-heatmap"><img src="_static/gallery/annotated-heatmap.svg" alt="" loading="lazy" /><span>Annotated heatmap</span></a>
+     <a class="cl-show-card" href="gallery.html#dotplot"><img src="_static/gallery/dotplot.svg" alt="" loading="lazy" /><span>Dotplot</span></a>
+     <a class="cl-show-card" href="gallery.html#stacked-violin"><img src="_static/gallery/stacked-violin.svg" alt="" loading="lazy" /><span>Stacked violin</span></a>
+     <a class="cl-show-card" href="gallery.html#boxplot-brackets"><img src="_static/gallery/boxplot-brackets.svg" alt="" loading="lazy" /><span>Significance brackets</span></a>
+     <a class="cl-show-card" href="gallery.html#volcano"><img src="_static/gallery/volcano.svg" alt="" loading="lazy" /><span>Volcano</span></a>
+   </div>
+   <p class="cl-more"><a href="gallery.html">See the full gallery <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+
+Why Cellestial
 --------------
+
+.. raw:: html
+
+   <div class="cl-why">
+     <div class="cl-why-card">
+       <p class="cl-why-head"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Grammar of graphics</p>
+       <p class="cl-why-text">Every plot is a ggplot-style object. Add layers, scales, themes and titles with <code>+</code>, instead of hunting for the right argument.</p>
+       <a class="cl-why-link" href="features.html">Features <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     </div>
+     <div class="cl-why-card">
+       <p class="cl-why-head"><i class="fa-solid fa-gears" aria-hidden="true"></i>Drawn in Rust</p>
+       <p class="cl-why-text"><a href="https://ggrust.datavil.org/">ggrust</a>, the graphics backend, computes and draws in Rust: a typical plot of a million rows takes 65 ms.</p>
+       <a class="cl-why-link" href="https://ggrust.datavil.org/benchmarks/">ggrust benchmarks <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     </div>
+     <div class="cl-why-card">
+       <p class="cl-why-head"><i class="fa-solid fa-bolt" aria-hidden="true"></i>Data work in Polars</p>
+       <p class="cl-why-text">A plot builds one small <a href="https://pola.rs/">Polars</a> table with only the columns it shows. The genes you do not plot stay where they are.</p>
+       <a class="cl-why-link" href="performance.html">Performance <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     </div>
+     <div class="cl-why-card">
+       <p class="cl-why-head"><i class="fa-solid fa-database" aria-hidden="true"></i>Larger than memory</p>
+       <p class="cl-why-text">Keep millions of cells on disk and plot them from a <a href="https://github.com/datavil/cytoplex">cytoplex</a> store, with code you already know.</p>
+       <a class="cl-why-link" href="quickstart.html#millions-of-cells">Millions of cells <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     </div>
+     <div class="cl-why-card">
+       <p class="cl-why-head"><i class="fa-solid fa-dna" aria-hidden="true"></i>Your data as it is</p>
+       <p class="cl-why-text">AnnData, MuData, SpatialData and cytoplex Atlas go straight in. One <code>key</code> takes a gene or a metadata column.</p>
+       <a class="cl-why-link" href="quickstart.html">Quickstart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     </div>
+     <div class="cl-why-card">
+       <p class="cl-why-head"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i>Interactive</p>
+       <p class="cl-why-text">Tooltips come with the plots. Zoom and pan with <code>interactive=True</code>, in the notebook or a saved HTML file.</p>
+       <a class="cl-why-link" href="features.html#interactivity">Interactivity <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     </div>
+     <div class="cl-why-card">
+       <p class="cl-why-head"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Statistics included</p>
+       <p class="cl-why-text">Significance brackets, dendrograms, marker genes and density, drawn in the same call or as one more layer.</p>
+       <a class="cl-why-link" href="examples.html#distribution">Examples <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     </div>
+     <div class="cl-why-card">
+       <p class="cl-why-head"><i class="fa-solid fa-equals" aria-hidden="true"></i>Predictable</p>
+       <p class="cl-why-text"><code>umap</code> returns a plot, <code>umaps</code> a grid, always. A group keeps its color however many you plot.</p>
+       <a class="cl-why-link" href="philosophy.html">Philosophy <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     </div>
+     <div class="cl-why-card">
+       <p class="cl-why-head"><i class="fa-solid fa-file-export" aria-hidden="true"></i>Ready for publication</p>
+       <p class="cl-why-text">Save to SVG, PDF, PNG or HTML at the exact size and resolution the journal asks for.</p>
+       <a class="cl-why-link" href="features.html#saving-and-exporting">Saving <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+     </div>
+   </div>
+
+A taste
+-------
+
+Color a UMAP by cell type:
+
+.. code-block:: python
+
+   import cellestial as cl
+
+   data = cl.datasets.pbmc3k()
+
+   cl.umap(data, "cell_type", axis_type="arrow")
+
+Pass a gene instead, and add to the plot with ``+``:
+
+.. code-block:: python
+
+   from ggrust import *
+
+   cl.umap(data, "LYZ", axis_type="arrow") + ggtitle("LYZ") + ggsize(500, 400)
+
+Install
+-------
 .. tab-set::
 
    .. tab-item:: pip
@@ -72,773 +182,15 @@ To plot ``SpatialData`` objects, install the ``spatial`` extra, e.g.
 ``pip install "cellestial[spatial]"``. AnnData inputs, spatial ones included,
 work without it.
 
-
-
-Examples
----------------
-Hover over the plot '`geoms`' to see tooltips, or use **toolbar** above the plot for **zooming and panning** options.
-
-Spatial
-~~~~~~~
-
-Overlay categorical labels or gene expression on tissue coordinates.
-
-.. jupyter-execute::
-   :hide-code:
-
-   import contextlib
-   import os
-   import scanpy as sc
-   import squidpy as sq
-   from pathlib import Path
-   from ggrust import *
-
-   import cellestial as cl
-
-   sc.settings.datasetdir = Path.home() / ".cache" / "cellestial" / "datasets"
-
-   data = cl.datasets.bone_marrow()
-   data_spatial = cl.datasets.human_lymph_node()
-   data_hne = sq.datasets.visium_hne_adata()
-   data_velocity = cl.datasets.pancreas()
-   index_mobile_example_dir = Path("sphinx/_static/index-mobile")
-   index_mobile_example_dir.mkdir(parents=True, exist_ok=True)
-
-   @contextlib.contextmanager
-   def _suppress_native_stdout():
-       # Lets-Plot's SVG exporter logs INFO messages via a native write to
-       # file descriptor 1, bypassing `sys.stdout`; silence it at the fd level.
-       saved_stdout_fd = os.dup(1)
-       devnull_fd = os.open(os.devnull, os.O_WRONLY)
-       os.dup2(devnull_fd, 1)
-       try:
-           yield
-       finally:
-           os.dup2(saved_stdout_fd, 1)
-           os.close(devnull_fd)
-           os.close(saved_stdout_fd)
-
-   def save_index_mobile_svg(plot, filename):
-       with _suppress_native_stdout():
-           svg = plot.to_svg()
-       (index_mobile_example_dir / filename).write_text(svg, encoding="utf-8")
-       return plot
-
-   s1 = cl.spatial(data_spatial, key="clusters")
-   s2 = cl.spatial(data_hne, key="leiden")
-   s3 = cl.spatial(data_spatial, key="MS4A1") + scale_color_viridis(option="inferno")
-   s4 = cl.spatial(data_hne, key="Mef2c") + scale_color_viridis(option="inferno")
-
-   spatial_categorical = gggrid([s1, s2], ncol=2) + ggsize(1000,400) + ggtb(size_zoomin=-1)
-   spatial_numeric = gggrid([s3, s4], ncol=2) + ggsize(1000,400) + ggtb(size_zoomin=-1)
-
-.. tab-set::
-
-   .. tab-item:: Categorical
-      :sync: spatial_categorical
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(spatial_categorical, "spatial-categorical.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/spatial-categorical.svg" alt="Spatial categorical example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            import squidpy as sq
-            from ggrust import *
-
-            data_spatial = cl.datasets.human_lymph_node()
-            data_hne = sq.datasets.visium_hne_adata()
-
-            s1 = cl.spatial(data_spatial, key="clusters")
-            s2 = cl.spatial(data_hne, key="leiden")
-            spatial_categorical = gggrid([s1, s2], ncol=2) + ggsize(1000, 400) + ggtb(size_zoomin=-1)
-
-   .. tab-item:: Expression
-      :sync: spatial_numeric
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(spatial_numeric, "spatial-expression.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/spatial-expression.svg" alt="Spatial expression example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            import squidpy as sq
-            from ggrust import *
-
-            data_spatial = cl.datasets.human_lymph_node()
-            data_hne = sq.datasets.visium_hne_adata()
-
-            s3 = cl.spatial(data_spatial, key="MS4A1") + scale_color_viridis(option="inferno")
-            s4 = cl.spatial(data_hne, key="Mef2c") + scale_color_viridis(option="inferno")
-            spatial_numeric = gggrid([s3, s4], ncol=2) + ggsize(1000, 400) + ggtb(size_zoomin=-1)
-
-Dimensionality Reduction
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Cellestial offers dimensionality reduction plots such as UMAP and t-SNE,
-which accept a key for categorical and numeric columns.
-
-Also, cellestial-specific layers, providing utilities, could be added to dimensionality reduction plots.
-
-.. jupyter-execute::
-   :hide-code:
-
-   dims = gggrid(
-    [
-        cl.umap(data, key="cell_type_lvl1", axis_type="arrow", legend_ondata=True),
-        cl.tsne(
-            data,
-            key="NEAT1",
-            tooltips=["NEAT1","cell_type_lvl1"],
-            axis_type="arrow",
-        ),
-    ]
-   ) + ggtb(size_zoomin=-1)
-
-   outlined = cl.umap(
-       data,
-       key="cell_type_lvl1",
-       axis_type="arrow",
-       legend_ondata=True,
-   ) + cl.cluster_outlines(
-       groups=["Lymphocytes", "B Cells"],
-   )
-
-   streamed = (
-       cl.umap(
-           data_velocity,
-           key="clusters_coarse",
-           axis_type="arrow",
-           alpha=0.4,
-       )
-       + cl.stream()
-       + cl.ondata_legend(halo_width=1)
-   )
-
-   layers = gggrid([outlined, streamed]) + ggtb(size_zoomin=-1)
-
-.. tab-set::
-
-   .. tab-item:: Simple
-      :sync: umap_tsne
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(dims, "dimensionality-simple.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/dimensionality-simple.svg" alt="Dimensionality reduction example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            dims = gggrid(
-                [
-                    cl.umap(data, key="cell_type_lvl1", axis_type="arrow", legend_ondata=True),
-                    cl.tsne(
-                        data,
-                        key="NEAT1",
-                        tooltips=["NEAT1", "cell_type_lvl1"],
-                        axis_type="arrow",
-                    ),
-                ]
-            ) + ggtb(size_zoomin=-1)
-
-   .. tab-item:: Layers
-      :sync: layers
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(layers, "dimensionality-layers.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/dimensionality-layers.svg" alt="Dimensionality reduction layers example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-            data_velocity = cl.datasets.pancreas()
-
-            outlined = (
-                cl.umap(data, key="cell_type_lvl1", axis_type="arrow", legend_ondata=True)
-                + cl.cluster_outlines(groups=["Lymphocytes", "B Cells"])
-            )
-            streamed = (
-               cl.umap(
-                     data_velocity,
-                     key="clusters_coarse",
-                     axis_type="arrow",
-                     alpha=0.4,
-               )
-               + cl.stream()
-               + cl.ondata_legend(halo_width=1)
-            )
-            layers = gggrid([outlined, streamed]) + ggtb(size_zoomin=-1)
-
-Heatmaps
-~~~~~~~~
-
-Cellestial offers heatmap variants, with built-in dendrogram features.
-
-.. jupyter-execute::
-   :hide-code:
-
-   markers = [
-      # Monocytes
-      "PSAP", "LYZ", "CST3",
-      # B cells
-      "CD79A", "CD79B",
-      # T cells (CD4+)
-      "IL7R", "CD3D", "CD3E", "CD4",
-      # T cells (CD8+)
-      "CD8A", "CD8B",
-      # NK cells
-      "NKG7", "GNLY", "KLRD1",
-      # Dendritic cells
-      "HLA-DRA", "FCER1A",
-   ]
-   htmp = cl.heatmap(
-      data,
-      group_by="cell_type_lvl1",
-      keys=markers,
-      geom="raster",
-      group_lines_size=0.5,
-      group_lines_color="white",
-      dendrogram=True,
-      dendrogram_size=1,
-      group_bars_labels=True,
-      group_bars=True,
-   )
-
-
-   mtrx = cl.matrixplot(
-      data,
-      group_by="leiden",
-      keys=markers,
-      group_lines_size=0.5,
-      group_lines_color="white",
-      dendrogram=True,
-      dendrogram_size=1,
-   )
-
-   stck = cl.stacked_violin(
-      data,
-      group_by="leiden_res_0.50",
-      keys=markers,
-      dendrogram=True,
-      dendrogram_size=1,
-   )
-   dtplt = cl.dotplot(
-      data,
-      group_by="leiden_res_0.50",
-      keys=markers,
-      dendrogram=True,
-      dendrogram_size=1,
-   )
-
-.. tab-set::
-
-   .. tab-item:: heatmap
-      :sync: heatmap
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(htmp + ggsize(800,600) + ggtb(size_zoomin=-1), "heatmap.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/heatmap.svg" alt="Heatmap example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            markers = [
-                "PSAP",
-                "LYZ",
-                "CST3",
-                "CD79A",
-                "CD79B",
-                "IL7R",
-                "CD3D",
-                "CD3E",
-                "CD4",
-                "CD8A",
-                "CD8B",
-                "NKG7",
-                "GNLY",
-                "KLRD1",
-                "HLA-DRA",
-                "FCER1A",
-            ]
-            htmp = cl.heatmap(
-                data,
-                group_by="cell_type_lvl1",
-                keys=markers,
-                geom="raster",
-                group_lines_size=0.5,
-                group_lines_color="white",
-                dendrogram=True,
-                dendrogram_size=1,
-                group_bars_labels=True,
-                group_bars=True,
-            )
-
-   .. tab-item:: matrixplot
-      :sync: matrixplot
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(mtrx + ggsize(800,600) + ggtb(size_zoomin=-1), "matrixplot.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/matrixplot.svg" alt="Matrixplot example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            markers = [
-                "PSAP",
-                "LYZ",
-                "CST3",
-                "CD79A",
-                "CD79B",
-                "IL7R",
-                "CD3D",
-                "CD3E",
-                "CD4",
-                "CD8A",
-                "CD8B",
-                "NKG7",
-                "GNLY",
-                "KLRD1",
-                "HLA-DRA",
-                "FCER1A",
-            ]
-            mtrx = cl.matrixplot(
-                data,
-                group_by="leiden",
-                keys=markers,
-                group_lines_size=0.5,
-                group_lines_color="white",
-                dendrogram=True,
-                dendrogram_size=1,
-            )
-
-   .. tab-item:: stacked violin
-      :sync: stacked_violin
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(stck + ggsize(800,600) + ggtb(size_zoomin=-1), "stacked-violin.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/stacked-violin.svg" alt="Stacked violin example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            markers = [
-                "PSAP",
-                "LYZ",
-                "CST3",
-                "CD79A",
-                "CD79B",
-                "IL7R",
-                "CD3D",
-                "CD3E",
-                "CD4",
-                "CD8A",
-                "CD8B",
-                "NKG7",
-                "GNLY",
-                "KLRD1",
-                "HLA-DRA",
-                "FCER1A",
-            ]
-            stck = cl.stacked_violin(
-                data,
-                group_by="leiden_res_0.50",
-                keys=markers,
-                dendrogram=True,
-                dendrogram_size=1,
-            )
-
-   .. tab-item:: dotplot
-      :sync: dotplot
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(dtplt + ggsize(800,600) + ggtb(size_zoomin=-1), "dotplot.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/dotplot.svg" alt="Dotplot example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            markers = [
-                "PSAP",
-                "LYZ",
-                "CST3",
-                "CD79A",
-                "CD79B",
-                "IL7R",
-                "CD3D",
-                "CD3E",
-                "CD4",
-                "CD8A",
-                "CD8B",
-                "NKG7",
-                "GNLY",
-                "KLRD1",
-                "HLA-DRA",
-                "FCER1A",
-            ]
-            dtplt = cl.dotplot(
-                data,
-                group_by="leiden_res_0.50",
-                keys=markers,
-                dendrogram=True,
-                dendrogram_size=1,
-            )
-
-Distribution
-~~~~~~~~~~~~
-
-Cellestial comes with distribution (boxplot and violin) plots with built-in statistical analysis.
-
-.. jupyter-execute::
-   :hide-code:
-
-   bx = cl.boxplot(
-      data,
-      key="CD3D",
-      fill="cell_type_lvl1",
-      threshold=0.1,
-   ) + scale_fill_hue()
-   bx_brckt = bx + cl.bracket(
-      y_padding=0.2,
-      label="pvalue",
-      comparisons=[("Lymphocytes","Monocytes"),("Monocytes", "Erythroid"), ("Monocytes", "B Cells")],
-   )
-   vln = cl.violin(
-      data,
-      key="CD3D",
-      fill="cell_type_lvl1",
-      threshold=0.1,
-   ) + scale_fill_viridis()
-   vln_brckt = vln + cl.bracket(
-      y_padding=0.2,
-      label="pvalue",
-      comparisons=[("Lymphocytes","Monocytes"),("Monocytes", "Erythroid"), ("Monocytes", "B Cells")],
-   )
-
-.. tab-set::
-
-   .. tab-item:: boxplot
-      :sync: boxplot
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(bx + ggsize(600,400) + ggtb(size_zoomin=-1), "boxplot.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/boxplot.svg" alt="Boxplot example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            bx = (
-                cl.boxplot(
-                    data,
-                    key="CD3D",
-                    fill="cell_type_lvl1",
-                    threshold=0.1,
-                )
-                + scale_fill_hue()
-            )
-
-   .. tab-item:: boxplot with brackets
-      :sync: boxplot_bracket
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(bx_brckt + ggsize(600,400) + ggtb(size_zoomin=-1), "boxplot-bracket.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/boxplot-bracket.svg" alt="Boxplot with brackets example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            bx = (
-                cl.boxplot(
-                    data,
-                    key="CD3D",
-                    fill="cell_type_lvl1",
-                    threshold=0.1,
-                )
-                + scale_fill_hue()
-            )
-            bx_brckt = bx + cl.bracket(
-                y_padding=0.2,
-                label="pvalue",
-                comparisons=[
-                    ("Lymphocytes", "Monocytes"),
-                    ("Monocytes", "Erythroid"),
-                    ("Monocytes", "B Cells"),
-                ],
-            )
-
-   .. tab-item:: violin
-      :sync: violin
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(vln + ggsize(600,400) + ggtb(size_zoomin=-1), "violin.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/violin.svg" alt="Violin example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            vln = (
-                cl.violin(
-                    data,
-                    key="CD3D",
-                    fill="cell_type_lvl1",
-                    threshold=0.1,
-                )
-                + scale_fill_viridis()
-            )
-
-   .. tab-item:: violin with brackets
-      :sync: violin_bracket
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(vln_brckt + ggsize(600,400) + ggtb(size_zoomin=-1), "violin-bracket.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/violin-bracket.svg" alt="Violin with brackets example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            vln = (
-                cl.violin(
-                    data,
-                    key="CD3D",
-                    fill="cell_type_lvl1",
-                    threshold=0.1,
-                )
-                + scale_fill_viridis()
-            )
-            vln_brckt = vln + cl.bracket(
-                y_padding=0.2,
-                label="pvalue",
-                comparisons=[
-                    ("Lymphocytes", "Monocytes"),
-                    ("Monocytes", "Erythroid"),
-                    ("Monocytes", "B Cells"),
-                ],
-            )
-
-Exploratory
-~~~~~~~~~~~
-
-Cellestial ships with quick exploratory plots.
-
-.. jupyter-execute::
-   :hide-code:
-
-   rdg = cl.ridge(
-      data,
-      key="B2M",
-      alpha=0.6,
-      group_by="cell_type_lvl1",
-      fill="cell_type_lvl1",
-   ) + scale_fill_hue()
-
-   hexp = cl.highest_expressed_genes(data, n=20) + scale_fill_viridis()
-
-.. tab-set::
-
-   .. tab-item:: ridge
-      :sync: ridge
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(rdg + ggsize(600,400) + ggtb(size_zoomin=-1), "ridge.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/ridge.svg" alt="Ridge example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            rdg = (
-                cl.ridge(
-                    data,
-                    key="B2M",
-                    alpha=0.6,
-                    group_by="cell_type_lvl1",
-                    fill="cell_type_lvl1",
-                )
-                + scale_fill_hue()
-            )
-
-   .. tab-item:: highest expressed genes
-      :sync: highest_expressed_genes
-
-      .. jupyter-execute::
-         :hide-code:
-
-         save_index_mobile_svg(hexp + ggsize(600,400) + ggtb(size_zoomin=-1), "highest-expressed-genes.svg")
-
-      .. raw:: html
-
-         <img class="mobile-plot" src="_static/index-mobile/highest-expressed-genes.svg" alt="Highest expressed genes example" loading="lazy" />
-
-      .. dropdown:: Show code
-
-         .. code-block:: python
-
-            import cellestial as cl
-            from ggrust import *
-
-            data = cl.datasets.bone_marrow()
-
-            hexp = cl.highest_expressed_genes(data, n=20) + scale_fill_viridis()
-
-
-Documentation
---------
-
 .. toctree::
-   :maxdepth: 1
-
+   :hidden:
 
    API
    gallery
    features
-
-.. toctree::
-   :hidden:
-
+   examples
+   quickstart
+   performance
    migrating_from_scanpy
    migrating_to_v1
-   quickstart
    philosophy
-   performance
-
-About ggrust
-------------
-
-Cellestial is built on top of ggrust, a Grammar of Graphics library written in Rust with a
-Lets-Plot compatible Python API, including **tooltips** and **zooming and panning**.
-`ggrust API <https://ggrust.datavil.org/reference/>`_
-

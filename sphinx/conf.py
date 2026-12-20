@@ -194,3 +194,17 @@ intersphinx_mapping = {
 }
 
 add_module_names = False
+
+
+def drop_thebelab_files(app, pagename, templatename, context, doctree):
+    """Remove the links to the thebelab files.
+
+    jupyter_sphinx links them on every page, but copies them only when thebelab is
+    configured, so each page load ended in two 404 errors.
+    """
+    for key in ("script_files", "css_files"):
+        context[key] = [file for file in context[key] if "thebelab" not in str(file.filename)]
+
+
+def setup(app):
+    app.connect("html-page-context", drop_thebelab_files)
